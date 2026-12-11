@@ -18,7 +18,7 @@ export const Heading = ({t, from, to, step, title, sub}: {t: number; from: numbe
   return (
     <div style={{position: 'absolute', top: 120, left: 60, right: 60, textAlign: 'center'}}>
       {step ? (
-        <div style={{display: 'inline-flex', alignItems: 'center', gap: 12, background: color.ink, color: color.bg, borderRadius: 999, padding: '8px 28px 10px', fontSize: 32, fontWeight: 500,
+        <div style={{display: 'inline-flex', alignItems: 'center', gap: 12, background: color.espresso, color: color.ivory, borderRadius: 999, padding: '8px 28px 10px', fontSize: 32, fontWeight: 500,
           opacity: Math.min(1, pill * 2) * (1 - out), transform: `translateY(${-out * 70}px) scale(${lerp(0.6, 1, pill)})`}}>
           الخطوة <b style={{fontSize: 36, fontWeight: 700}}>{step}</b>
         </div>
@@ -41,7 +41,7 @@ export const StepProgress = ({t, steps}: {t: number; steps: [number, number][]})
         const f = seg(t, a, b);
         return (
           <div key={i} style={{flex: 1, height: 8, borderRadius: 4, background: 'rgba(43,36,29,.12)', overflow: 'hidden', direction: 'rtl'}}>
-            <div style={{width: `${f * 100}%`, height: '100%', background: f >= 1 ? color.ink : color.green, borderRadius: 4}} />
+            <div style={{width: `${f * 100}%`, height: '100%', background: f >= 1 ? color.espresso : color.gold, borderRadius: 4}} />
           </div>
         );
       })}

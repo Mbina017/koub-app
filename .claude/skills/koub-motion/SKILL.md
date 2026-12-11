@@ -49,7 +49,7 @@ npm run studio                      # live preview with a timeline (needs a brow
 
 ## Brand rules
 
-- Palette and fonts only from `src/brand/tokens.ts`. Titles: IBM Plex Sans Arabic 700, key words in `<em>` (green `#2F6B4F`). `koubbh.com` and other latin brand words: Cormorant.
+- Palette and fonts only from `src/brand/tokens.ts`. Video framing (titles, accents, buttons, backgrounds, progress bar) uses the brand identity colours from the website theme: espresso `#2B211B`, copper `#805139`, gold `#A47A48`, brass `#C49A68`, ivory/sand/gold-soft (`color.espresso` etc.). The app green `#2F6B4F` is only for screens that show the app; checkout screens keep the site's own colours. Titles: IBM Plex Sans Arabic 700, key words in `<em>` (copper). `koubbh.com` and other latin brand words: Cormorant.
 - Numbers are Western digits; money is `bhd(8.5)` → `8.5 د.ب` (mirrors `src/lib/format.ts` / `koub_ui_num()`).
 - Layout for 9:16: heading block top 120–560px, phone from 560px, keep 120px clear at the bottom for platform UI.
 - Logo: `public/brand/logo.png` (dark on cream). Don't recolor or stretch it.
@@ -69,6 +69,7 @@ npm run studio                      # live preview with a timeline (needs a brow
 ## Music and sound
 
 - All audio is synthesized by `scripts/sfx.py`: no licensing questions. Beds: `music-howto.mp3` (120 bpm house-pop written for the 30 s how-to cut: riser, drop at 2 s, outro stab at 25.5 s, used now), `music-cafe.mp3` (78 bpm lo-fi) and `music-upbeat.mp3` (112 bpm loop). Transition sounds: `riser`, `impact`, `swish`, `sparkle`.
+- The owner did not like the synthesized beds: HowToOrder now runs on sound effects only, no music. Don't add a bed to a video unless asked; if music is wanted, offer a track they hold the rights to or Higgsfield (ask first).
 - A bed written for one cut (like `howto()` in `sfx.py`) has its hits listed in seconds; if you change that cut's `WARP`, move the hits to match. Change the bed in one line: `<Music file="audio/music-upbeat.mp3" />`.
 - A track from the user is fine if they hold the rights: put it in `public/audio/` and point `Music` at it. Never pull music from the web.
 - The Higgsfield connector can generate music or find sound effects if the user wants something richer; it spends their credits, so ask first.

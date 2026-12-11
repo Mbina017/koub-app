@@ -28,6 +28,15 @@ export const color = {
   coField: '#DCD2C4',
   coGreen: '#3F6B4A',
   dark: '#211914',
+  // KOUB brand identity (koubbh.com theme: koub-exact.css, koub-checkout-flow.css). Use these for anything that
+  // frames a video: titles, accents, buttons, backgrounds. The app green above is only for app screens.
+  espresso: '#2B211B',
+  copper: '#805139',
+  gold: '#A47A48',
+  brass: '#C49A68',
+  goldSoft: '#F6EBD3',
+  sand: '#ECE2D3',
+  ivory: '#F6F2EB',
 } as const;
 
 // Families registered by <BrandFonts/>.

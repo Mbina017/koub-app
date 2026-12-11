@@ -4,7 +4,7 @@ import {Heading, StepProgress} from '../../components/Heading';
 import {Camera} from '../../components/Camera';
 import {devToStage, pageStyle, Phone} from '../../components/Phone';
 import {Finger} from '../../components/Finger';
-import {Cues, Music} from '../../components/Sound';
+import {Cues} from '../../components/Sound';
 import {back, clamp, easeInOut, easeOut, lerp, seg, show} from '../../lib/anim';
 import {CSS} from './styles';
 import {CUES, FINGER_WINDOWS, FLY, HOW_TO_ORDER as T, TAPS, toStory} from './timeline';
@@ -35,7 +35,7 @@ const Intro = ({t}: {t: number}) => {
       })}
       <Img src={staticFile('brand/logo.png')} style={{width: 620, position: 'relative', ...show(seg(t, 0.2, 0.7) * (1 - o), 0, -o * 120, lerp(0.85, 1, back(seg(t, 0.2, 1.1))))}} />
       <h1 style={{fontSize: 100, fontWeight: 700, marginTop: 90, lineHeight: 1.3, position: 'relative', ...show(h * (1 - o), 0, (1 - h) * 60 - o * 120)}}>
-        كيف تطلب<br />من <span style={{color: '#2F6B4F'}}>موقعنا</span>؟</h1>
+        كيف تطلب<br />من <span style={{color: '#805139'}}>موقعنا</span>؟</h1>
       <p style={{fontSize: 44, color: '#6B6157', marginTop: 26, position: 'relative', ...show(p * (1 - o), 0, (1 - p) * 40 - o * 120)}}>خطوات بسيطة، وكوبك يوصلك</p>
     </div>
   );
@@ -57,8 +57,8 @@ const Outro = ({t}: {t: number}) => {
       </div>
       <Img src={staticFile('brand/logo.png')} style={{width: 560, ...show(seg(t, a + 0.5, a + 0.9), 0, (1 - easeOut(seg(t, a + 0.5, a + 1))) * 40)}} />
       <div style={{marginTop: 80, ...show(seg(t, a + 1.1, a + 1.5), 0, (1 - c) * 40, lerp(0.9, 1, c))}}>
-        <div style={{display: 'inline-block', background: '#2F6B4F', color: '#F7F3EC', borderRadius: 999, padding: '22px 70px 28px', fontSize: 54, fontWeight: 700,
-          boxShadow: `0 ${18 + pulse * 10}px ${40 + pulse * 30}px rgba(47,107,79,${0.25 + pulse * 0.2})`, transform: `scale(${1 + pulse * 0.04})`}}>اطلب كوبك الحين</div>
+        <div style={{display: 'inline-block', background: '#2B211B', color: '#F6F2EB', borderRadius: 999, padding: '22px 70px 28px', fontSize: 54, fontWeight: 700,
+          boxShadow: `0 ${18 + pulse * 10}px ${40 + pulse * 30}px rgba(164,122,72,${0.3 + pulse * 0.25})`, transform: `scale(${1 + pulse * 0.04})`}}>اطلب كوبك الحين</div>
         <div style={{direction: 'ltr', fontFamily: 'Corm', fontSize: 92, fontWeight: 600, letterSpacing: 2, marginTop: 40}}>koubbh.com</div>
         <div style={{fontSize: 34, color: '#6B6157', marginTop: 18}}>توصيل مجاني داخل البحرين من 17 د.ب</div>
       </div>
@@ -82,7 +82,6 @@ export const HowToOrder = () => {
   const steps = (['s1', 's2', 's3', 's4', 's5', 's6', 's7'] as const).map((k) => S[k]);
   return (
     <Stage t={t} css={CSS}>
-      <Music file="audio/music-howto.mp3" volume={0.5} fadeIn={0.05} fadeOut={0.6} />
       <Cues cues={CUES} />
       <Intro t={t} />
       <StepProgress t={t} steps={steps} />

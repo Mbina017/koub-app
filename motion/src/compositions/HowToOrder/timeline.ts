@@ -3,7 +3,7 @@ import type {Cue} from '../../components/Sound';
 
 // The whole video as a script, in "story seconds". Change timings here, not inside the screens.
 // WARP maps real video seconds to story seconds, so the cut can be faster or slower without touching any scene.
-// Story keys are the step boundaries; real keys land on the beat of music-howto.mp3 (120 bpm, beat = 0.5 s).
+// Story keys are the step boundaries; real keys sit on a 0.5 s grid (the beat of music-howto.mp3, if a bed is used).
 export const WARP = {
   story: [0, 3.4, 8, 12.5, 18, 23.5, 30, 34.5, 39.5, 45],
   real: [0, 2, 5, 8, 11.5, 15, 19, 22, 25.5, 30],

@@ -123,7 +123,7 @@ export const CSS = `
 .notif .t{font-size:13.5px;font-weight:800;display:flex;justify-content:space-between}
 .notif .t span{font-weight:500;color:#8a8a8a;font-size:12px}
 .notif .b{font-size:13px;line-height:1.38;color:#333;margin-top:1px}
-.koub-h em{font-style:normal;color:#2F6B4F}
-.caret{display:inline-block;width:1.6px;height:17px;background:#2F6B4F;vertical-align:middle}
+.koub-h em{font-style:normal;color:#805139}
+.caret{display:inline-block;width:1.6px;height:17px;background:#805139;vertical-align:middle}
 .scr{position:absolute;inset:0}
 `;

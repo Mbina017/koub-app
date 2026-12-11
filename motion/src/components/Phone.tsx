@@ -34,7 +34,7 @@ export const Phone = ({t, enter, exit, url, typeFrom, typeTo, children, overlay}
             <div style={{flex: 1, height: 34, borderRadius: 12, background: color.sunken, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, direction: 'ltr', font: '500 14px Manrope', color: color.ink}}>
               <svg width="11" height="13" viewBox="0 0 22 26"><rect x="1" y="11" width="20" height="14" rx="3" fill={color.muted}/><path d="M5 11V7a6 6 0 0 1 12 0v4" stroke={color.muted} strokeWidth="3" fill="none"/></svg>
               <span>{shown}</span>
-              <span style={{display: 'inline-block', width: 1.6, height: 17, background: color.green, opacity: typing ? blink(t) : 0}} />
+              <span style={{display: 'inline-block', width: 1.6, height: 17, background: color.copper, opacity: typing ? blink(t) : 0}} />
             </div>
           </div>
           <div style={{position: 'absolute', top: 93, left: 0, right: 0, bottom: 0, overflow: 'hidden'}}>{children}</div>
