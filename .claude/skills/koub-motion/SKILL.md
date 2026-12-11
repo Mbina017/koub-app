@@ -20,7 +20,8 @@ motion/
     timeline.ts                    the script: every time in story seconds, WARP (story → real clock), taps, sound cues
     copy.ts                        on-screen text, products, bhd() money format
     screens/                       phone pages (shop, product, bag, details, payment, thank you)
-  public/                          fonts, brand/logo.png, img/mugs (cutouts), img/product, audio
+  src/compositions/MenuOrder/      ordering drinks from koubbh.com/menu (order ahead): menu, item sheet, basket, car pickup, pay, status
+  public/                          fonts, brand/logo.png, img/mugs (cutouts), img/product, img/menu (drink photos), audio
   scripts/sfx.py                   synthesizes all sound effects and music beds into public/audio
   scripts/render.mjs               renders to motion/out/<Id>.mp4 (git-ignored)
 ```
@@ -58,6 +59,7 @@ npm run studio                      # live preview with a timeline (needs a brow
 
 - Product names, prices, stock: the public store API `https://koubbh.com/wp-json/wc/store/v1/products?per_page=100` (prices are in fils: `9500` = 9.5 BHD). The browser storefront shows a bot check to automated browsers; do not try to get around it.
 - Product photos, scenes, button labels, checkout steps, payment methods, WhatsApp template text: `Mbina017/koub-site` (`wp-content/themes/koub-exact-woo/assets/`, `wp-content/plugins/koub-tap/`). Attach it with add_repo if it isn't in the session. Copy labels exactly and note the source file in `copy.ts`.
+- Café menu: labels in `themes/koub-exact-woo/menu-page.php`, `menu.php`, `menu-temps.php`, `assets/koub-menu-order.js`; drink photos `assets/koub-menu-photos-stone-v2/`; payment and status pages in `plugins/koub-tap/order-ahead.php` and `shop-bar.php`. Menu prices come from the same store API (`MENU-*` SKUs) and show with 3 decimals (`1.800 د.ب`), as the menu page does. Online menu ordering is behind owner switches (`koub_menu_open`, `koub_menu_to_loyalty`, `koub_ahead`); check it is open before publishing a menu video. Never show bean names (customers see origins), owner/POS controls or the cash test link.
 - `koub-exact-scenes--*.webp` carry a "KOUB WEB PREVIEW" watermark: don't use them in videos.
 - Delivery facts in use: free Bahrain delivery from 17 BHD (`delivery.bh_free_from`), free pickup at the Riffa kiosk, GCC delivery by weight. Re-check before reusing.
 
