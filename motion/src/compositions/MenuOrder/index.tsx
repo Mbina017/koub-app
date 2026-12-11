@@ -7,9 +7,8 @@ import {Finger} from '../../components/Finger';
 import {Cues} from '../../components/Sound';
 import {color} from '../../brand/tokens';
 import {back, clamp, easeInOut, easeOut, lerp, seg, show} from '../../lib/anim';
-import {MENU_CSS} from './styles';
 import {CUES, FINGER_WINDOWS, MENU_ORDER as T, TAPS} from './timeline';
-import {BasketSheet, ItemSheet, MenuPage, OrderBar, PaymentPage, ReceiptBanner, StatusPage} from './screens';
+import {AppScreens, PaymentPage, ReceiptBanner, StatusPage} from './screens';
 
 export {MENU_ORDER} from './timeline';
 
@@ -70,7 +69,7 @@ const Outro = ({t}: {t: number}) => {
       <div style={{marginTop: 70, ...show(seg(t, a + 1.0, a + 1.4), 0, (1 - c) * 40, lerp(0.9, 1, c))}}>
         <div style={{display: 'inline-block', background: color.espresso, color: color.ivory, borderRadius: 999, padding: '22px 70px 28px', fontSize: 54, fontWeight: 700,
           boxShadow: `0 ${18 + pulse * 10}px ${40 + pulse * 30}px rgba(164,122,72,${0.3 + pulse * 0.25})`, transform: `scale(${1 + pulse * 0.04})`}}>اطلب قهوتك الحين</div>
-        <div style={{direction: 'ltr', fontFamily: 'Corm', fontSize: 88, fontWeight: 600, letterSpacing: 2, marginTop: 40}}>koubbh.com/menu</div>
+        <div style={{direction: 'ltr', fontFamily: 'Corm', fontSize: 88, fontWeight: 600, letterSpacing: 2, marginTop: 40}}>koubbh.com/shop/menu</div>
         <div style={{fontSize: 36, color: color.muted, marginTop: 14}}>كشك كوب · الريم سنتر، الرفاع</div>
       </div>
     </div>
@@ -81,26 +80,23 @@ export const MenuOrder = () => {
   const frame = useCurrentFrame(), {fps} = useVideoConfig();
   const t = frame / fps;
   const steps = (['s1', 's2', 's3', 's4', 's5', 's6', 's7'] as const).map((k) => S[k]);
-  const url = t < T.payment.at ? 'koubbh.com/menu' : t < T.status.at ? 'koubbh.com/checkout' : 'koubbh.com/o/…';
+  const url = t < T.payment.at ? 'koubbh.com/shop/menu' : t < T.status.at ? 'secure payment' : 'koubbh.com/o/…';
   return (
-    <Stage t={t} css={MENU_CSS}>
+    <Stage t={t}>
       <Cues cues={CUES} />
       <Intro t={t} />
       <StepProgress t={t} steps={steps} />
-      <Heading t={t} from={S.s1[0]} to={S.s1[1]} step={1} title={<>افتح <em>المنيو</em></>} sub="koubbh.com/menu" />
-      <Heading t={t} from={S.s2[0]} to={S.s2[1]} step={2} title={<>اختار <em>مشروبك</em></>} sub="قهوة، شاي، وحلويات بيتية" />
+      <Heading t={t} from={S.s1[0]} to={S.s1[1]} step={1} title={<>افتح <em>المنيو</em></>} sub="koubbh.com/shop/menu" />
+      <Heading t={t} from={S.s2[0]} to={S.s2[1]} step={2} title={<>اختار <em>مشروبك</em></>} sub="قهوة، شاي، وحلويات" />
       <Heading t={t} from={S.s3[0]} to={S.s3[1]} step={3} title={<>خصّصه <em>على كيفك</em></>} sub="حار أو بارد، الحليب والحلا" />
       <Heading t={t} from={S.s4[0]} to={S.s4[1]} step={4} title={<>راجع <em>سلتك</em></>} sub="وأضف شي حلو مع قهوتك" />
       <Heading t={t} from={S.s5[0]} to={S.s5[1]} step={5} title={<>وين <em>تستلم</em>؟</>} sub={<>من الكشك، أو خلك في سيارتك<br />ونطلّع لك طلبك</>} />
-      <Heading t={t} from={S.s6[0]} to={S.s6[1]} step={6} title={<>ادفع <em>أونلاين</em></>} sub="بطاقة، بنفت أو Apple Pay" />
+      <Heading t={t} from={S.s6[0]} to={S.s6[1]} step={6} title={<>ادفع <em>أونلاين</em></>} sub="صفحة دفع آمنة: بطاقة، بنفت أو Apple Pay" />
       <Heading t={t} from={S.s7[0]} to={S.s7[1]} step={7} title={<>تابع <em>طلبك</em></>} sub={<>الصفحة تتحدث بروحها،<br />وفاتورتك توصلك على واتساب</>} />
       <Camera t={t} taps={TAPS.map((p) => p.t)}>
         <Phone t={t} enter={T.phone.enter} exit={T.phone.exit} url={url} typeFrom={T.url.from} typeTo={T.url.to} overlay={<ReceiptBanner t={t} />}>
           <div style={{position: 'absolute', inset: 0, ...pageStyle(t, T.menu.show, T.payment.at)}}>
-            <MenuPage t={t} />
-            <ItemSheet t={t} />
-            <OrderBar t={t} />
-            <BasketSheet t={t} />
+            <AppScreens t={t} />
           </div>
           <div style={{position: 'absolute', inset: 0, ...pageStyle(t, T.payment.at, T.status.at)}}><PaymentPage t={t} /></div>
           <div style={{position: 'absolute', inset: 0, ...pageStyle(t, T.status.at, 99)}}><StatusPage t={t} /></div>
