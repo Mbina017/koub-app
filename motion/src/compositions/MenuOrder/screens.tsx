@@ -20,10 +20,10 @@ export const MenuPage = ({t}: {t: number}) => {
         <div className="mn-hero">
           <div className="mn-eye">الريم سنتر، الرفاع</div>
           <h1>المنيو</h1>
-          <div className="mn-pill"><span className="mn-dot" />استلام من كوب · الطلب أونلاين متاح</div>
+          <div className="mn-pill">استلام من كوب · الطلب أونلاين متاح</div>
         </div>
         <div className="mn-tabs">
-          {TABS.map(([img, label], i) => <div key={label} className={`mn-tab${i === 0 ? ' on' : ''}`}><Img src={photo(img)} />{label}</div>)}
+          {TABS.map(([img, label], i) => <div key={label} className={`mn-tab${i === 0 ? ' on' : ''}${img === 'mug' ? ' mug' : ''}`}><span><Img src={photo(img)} /></span>{label}</div>)}
         </div>
         <div className="mn-h2">القهوة</div>
         <div className="mn-list">
@@ -49,28 +49,32 @@ export const ItemSheet = ({t}: {t: number}) => {
   const op = easeOut(seg(t, I.open, I.open + 0.4)), cl = easeInOut(seg(t, I.close, I.close + 0.35));
   if (op <= 0 || cl >= 1) return null;
   const iced = t >= I.iced, less = t >= I.less, ph = seg(t, I.iced, I.iced + 0.35);
+  const sy = -easeInOut(seg(t, ...I.scroll)) * 260; // the sheet scrolls up to the choices
   return (
     <>
       <div className="mn-back" style={{opacity: op * (1 - cl)}} />
-      <div className="mn-panel" style={{top: 30, transform: `translateY(${(1 - op) * 740 + cl * 740}px)`}}>
-        <div className="mn-grab"><div className="mn-x">✕</div></div>
+      <div className="mn-panel" style={{top: 90, transform: `translateY(${(1 - op) * 700 + cl * 700}px)`}}>
+        <div style={{position: 'absolute', inset: '0 18px', transform: `translateY(${sy}px)`}}>
+        <div style={{height: 44}} />
         <div className="mn-ihero">
           <Img src={photo('spanish-latte-hot')} />
           <Img src={photo('spanish-latte-iced')} style={{opacity: ph, transform: `scale(${lerp(1.06, 1, ph)})`}} />
         </div>
         <div className="mn-ihead"><h3>{DRINK.name}</h3><div className="mn-price">{iced ? '' : 'من '}{fils(DRINK.price)}</div></div>
-        <div style={{position: 'absolute', top: 296, left: 18, right: 18}}>
+        <div style={{position: 'absolute', top: 454, left: 0, right: 0}}>
           <div className="mn-gt">حار أو بارد<span className="mn-req">مطلوب</span></div>
           <div className="mn-opts c2"><Opt on={!iced}>حار · 8 أونص</Opt><div style={pr(t, I.iced)} className="mn-opts" ><Opt on={iced}>بارد · 12 أونص</Opt></div></div>
         </div>
-        <div style={{position: 'absolute', top: 380, left: 18, right: 18}}>
+        <div style={{position: 'absolute', top: 540, left: 0, right: 0}}>
           <div className="mn-gt">الحليب</div>
           <div className="mn-opts c2"><Opt on>حليب عادي</Opt><Opt on={false}>حليب خالي الدسم</Opt></div>
         </div>
-        <div style={{position: 'absolute', top: 464, left: 18, right: 18}}>
+        <div style={{position: 'absolute', top: 626, left: 0, right: 0}}>
           <div className="mn-gt">الحلا</div>
           <div className="mn-opts c3"><div style={pr(t, I.less)} className="mn-opts"><Opt on={less}>حلا أقل</Opt></div><Opt on={!less}>عادي</Opt><Opt on={false}>حلا زيادة</Opt></div>
         </div>
+        </div>
+        <div className="mn-grab" style={{position: 'absolute', top: 0, left: 18, right: 18, background: sy < -40 ? '#F7F3EC' : 'transparent'}}><div className="mn-x" style={{background: 'rgba(236,228,216,.92)'}}>✕</div></div>
         <div className="mn-foot">
           <div className="mn-step"><span>−</span>1<span>+</span></div>
           <div className="mn-cta" style={pr(t, I.add)}>أضف · {fils(DRINK.price)}</div>
@@ -94,7 +98,7 @@ export const OrderBar = ({t}: {t: number}) => {
 
 const Line = ({img, name, sub, price}: {img: string; name: string; sub?: string; price: number}) => (
   <div className="mn-line"><Img src={photo(img)} /><div className="tx"><div className="mn-name">{name}</div>{sub ? <div className="mn-note">{sub}</div> : null}
-    <div className="mn-price">{fils(price)}</div></div><div className="mn-mini"><span>−</span>1<span>+</span></div></div>
+    <div className="mn-price">{fils(price)}</div></div><div><div className="mn-mini"><span>−</span>1<span>+</span></div><div className="mn-rm">حذف</div></div></div>
 );
 
 /** Basket sheet, then the checkout inside the same sheet (pickup: kiosk or car, details, pay). */
@@ -118,17 +122,17 @@ export const BasketSheet = ({t}: {t: number}) => {
         {/* basket */}
         <div style={{position: 'absolute', inset: '0 18px', opacity: 1 - co, visibility: co >= 1 ? 'hidden' : 'visible'}}>
           <div className="mn-sh"><h2>سلتك</h2><div className="mn-x" style={{position: 'static'}}>✕</div></div>
-          <div className="mn-kiosk" style={{position: 'absolute', top: 54, left: 0, right: 0}}>استلام · كوب، الريم سنتر، الرفاع</div>
-          <div style={{position: 'absolute', top: 96, left: 0, right: 0}}><Line img="spanish-latte-iced" name={DRINK.name} sub={DRINK.choice} price={DRINK.price} /></div>
-          <div style={{position: 'absolute', top: 180, left: 0, right: 0, ...show(1 - added, 0, 0, lerp(1, 0.96, added))}}>
+          <div className="mn-kiosk" style={{position: 'absolute', top: 52, left: 0, right: 0}}>استلام · كوب، الريم سنتر، الرفاع</div>
+          <div style={{position: 'absolute', top: 104, left: 0, right: 0}}><Line img="spanish-latte-iced" name={DRINK.name} sub={DRINK.choice} price={DRINK.price} /></div>
+          <div style={{position: 'absolute', top: 188, left: 0, right: 0, ...show(1 - added, 0, 0, lerp(1, 0.96, added))}}>
             <div className="mn-sug"><Img src={photo('tiramisu')} /><div className="tx"><small>أطيب مع قهوتك</small><b>{SWEET.name}</b>{fils(SWEET.price)}</div>
               <div className="add" style={pr(t, K.upsell)}>أضف</div></div>
           </div>
-          <div style={{position: 'absolute', top: 180, left: 0, right: 0, ...show(added, 0, (1 - added) * 14)}}><Line img="tiramisu" name={SWEET.name} price={SWEET.price} /></div>
-          <div className="mn-sum" style={{position: 'absolute', top: 268, left: 0, right: 0}}><span>المجموع</span>
+          <div style={{position: 'absolute', top: 188, left: 0, right: 0, ...show(added, 0, (1 - added) * 14)}}><Line img="tiramisu" name={SWEET.name} price={SWEET.price} /></div>
+          <div className="mn-sum" style={{position: 'absolute', top: 276, left: 0, right: 0}}><span>المجموع</span>
             <span style={{display: 'inline-block', transform: `scale(${1 + press(t, K.upsell + 0.25, 0.2) * 0.12})`}}>{fils(total)}</span></div>
-          <div className="mn-cta" style={{position: 'absolute', top: 310, left: 0, right: 0, ...pr(t, K.next)}}>المتابعة للدفع</div>
-          <div className="mn-link" style={{position: 'absolute', top: 374, left: 0, right: 0, textAlign: 'center'}}>إضافة صنف ثاني</div>
+          <div className="mn-cta" style={{position: 'absolute', top: 318, left: 0, right: 0, ...pr(t, K.next)}}>المتابعة للدفع</div>
+          <div className="mn-link" style={{position: 'absolute', top: 382, left: 0, right: 0, textAlign: 'center'}}>إضافة صنف ثاني</div>
         </div>
         {/* checkout */}
         <div style={{position: 'absolute', inset: '0 18px', opacity: co, visibility: co <= 0 ? 'hidden' : 'visible'}}>
