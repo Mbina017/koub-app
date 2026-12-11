@@ -48,3 +48,9 @@ Docs: https://docs.expo.dev/eas/index.md
 - Never commit Application Passwords, tokens or keys. On phones the sign-in lives only in the device keychain (expo-secure-store). The web preview keeps a real sign-in in memory only; never write it to sessionStorage, localStorage or cookies.
 - Arabic first (RTL), English second. Numbers follow `src/lib/format.ts`, which mirrors the dashboard's `koub_ui_num()`.
 - Before a PR: `npm run typecheck` and `npm test`.
+
+## Motion graphics (marketing videos)
+
+- Videos for KOUB (Reels, Stories, explainers) are Remotion projects in `motion/`, separate from the app (own `package.json`, excluded from the app's `tsconfig`). Follow the `koub-motion` skill: `.claude/skills/koub-motion/SKILL.md`.
+- The privacy rules above apply on screen too: invented customers only, no real orders placed to get footage.
+- Finished videos go in `docs/marketing/`.

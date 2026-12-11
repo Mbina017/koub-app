@@ -1,0 +1,79 @@
+---
+name: koub-motion
+description: Make KOUB motion-graphics videos (Reels, Stories, TikTok, feed posts) with Remotion in motion/. Use when asked for a موشن جرافيك, video, reel, explainer, ad or animated post for KOUB or koubbh.com, or to change an existing one (text, timing, music, sound, size).
+---
+
+# KOUB motion graphics
+
+Videos are Remotion projects in `motion/` (React → MP4). Everything is code, so every change is reviewable and re-renderable.
+
+## Layout
+
+```
+motion/
+  src/Root.tsx                     every composition is registered here
+  src/brand/tokens.ts              colors, fonts, sizes (reel 1080×1920, square, portrait), FPS 30
+  src/brand/fonts.ts               loads IBM Plex Sans Arabic, Cormorant, Manrope, Noto Sans Arabic
+  src/lib/anim.ts                  time helpers: seg, easeOut, back, press, typed, inOut…
+  src/components/                  Stage (background), Heading, Phone (+ devToStage), Finger, Sound (Music, Cues)
+  src/compositions/HowToOrder/     reference video: how to order on koubbh.com
+    timeline.ts                    the script: every time in seconds, taps, sound cues
+    copy.ts                        on-screen text, products, bhd() money format
+    screens/                       phone pages (shop, product, bag, details, payment, thank you)
+  public/                          fonts, brand/logo.png, img/mugs (cutouts), img/product, audio
+  scripts/sfx.py                   synthesizes all sound effects and music beds into public/audio
+  scripts/render.mjs               renders to motion/out/<Id>.mp4 (git-ignored)
+```
+
+## Commands (run inside motion/)
+
+```bash
+npm install                         # first time in a session
+npm run typecheck
+npm run sfx -- 60                   # regenerate audio (60 s of music)
+npm run render -- HowToOrder        # → out/HowToOrder.mp4 (~1.5 min for 45 s)
+npm run render -- HowToOrder out/x.mp4 --frames=300-420   # render part of it while iterating
+npm run studio                      # live preview with a timeline (needs a browser)
+```
+
+`render.mjs` uses the Chromium in `/opt/pw-browsers` on cloud sessions; elsewhere Remotion downloads its own.
+
+## Making a new video
+
+1. Agree the script first: scenes, on-screen text, length, size. Arabic first; English only if asked.
+2. Copy `src/compositions/HowToOrder` to `src/compositions/<Name>`, keep what fits, register it in `Root.tsx` with the size from `SIZES`.
+3. Put every time in `timeline.ts`. Scenes read `t = frame / fps` and use `seg()`/easings. No CSS transitions or `Math.random()`: each frame must render the same every time.
+4. Sound: add `Cues` at the moments things happen (tap, whoosh on page change, tick while typing, pop when something lands, success, notify) and one `Music` bed at volume 0.4–0.6.
+5. Render, then check frames before sending (see Verify).
+
+## Brand rules
+
+- Palette and fonts only from `src/brand/tokens.ts`. Titles: IBM Plex Sans Arabic 700, key words in `<em>` (green `#2F6B4F`). `koubbh.com` and other latin brand words: Cormorant.
+- Numbers are Western digits; money is `bhd(8.5)` → `8.5 د.ب` (mirrors `src/lib/format.ts` / `koub_ui_num()`).
+- Layout for 9:16: heading block top 120–560px, phone from 560px, keep 120px clear at the bottom for platform UI.
+- Logo: `public/brand/logo.png` (dark on cream). Don't recolor or stretch it.
+
+## Real content, never invented store facts
+
+- Product names, prices, stock: the public store API `https://koubbh.com/wp-json/wc/store/v1/products?per_page=100` (prices are in fils: `9500` = 9.5 BHD). The browser storefront shows a bot check to automated browsers; do not try to get around it.
+- Product photos, scenes, button labels, checkout steps, payment methods, WhatsApp template text: `Mbina017/koub-site` (`wp-content/themes/koub-exact-woo/assets/`, `wp-content/plugins/koub-tap/`). Attach it with add_repo if it isn't in the session. Copy labels exactly and note the source file in `copy.ts`.
+- `koub-exact-scenes--*.webp` carry a "KOUB WEB PREVIEW" watermark: don't use them in videos.
+- Delivery facts in use: free Bahrain delivery from 17 BHD (`delivery.bh_free_from`), free pickup at the Riffa kiosk, GCC delivery by weight. Re-check before reusing.
+
+## Privacy (from AGENTS.md)
+
+- No real customer names, phone numbers, addresses or orders on screen. Use invented ones (the reference uses «سارة أحمد», order #1048) and show phone numbers as `3XXX XXXX`.
+- Never place real orders, fill real checkout forms or fire Meta/analytics events to get footage.
+
+## Music and sound
+
+- All audio is synthesized by `scripts/sfx.py`: no licensing questions. Beds: `music-cafe.mp3` (78 bpm lo-fi, default) and `music-upbeat.mp3` (112 bpm). Change the bed in one line: `<Music file="audio/music-upbeat.mp3" />`.
+- A track from the user is fine if they hold the rights: put it in `public/audio/` and point `Music` at it. Never pull music from the web.
+- The Higgsfield connector can generate music or find sound effects if the user wants something richer; it spends their credits, so ask first.
+
+## Verify before sending
+
+1. `npm run typecheck` in `motion/`; `npm run typecheck` and `npm test` at the repo root if anything outside `motion/` changed.
+2. Extract frames at every scene change and tap with ffmpeg (`ffmpeg -ss <t> -i out/X.mp4 -frames:v 1 f.png`), tile them into a contact sheet and look: overlapping text, clipped Arabic, finger off target, blank frames.
+3. Check audio: `ffmpeg -i out/X.mp4 -af volumedetect -vn -f null -` (mean about −20 dB, max ≤ 0). You can't listen; say so and ask the user to.
+4. Send the MP4 with SendUserFile. Deliverables go to `docs/marketing/` only when the user wants them in the repo.

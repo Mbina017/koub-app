@@ -30,6 +30,9 @@ Read-only: order actions and product editing come next.
 ## Requirements on the store
 The koub-tap update with the app API (`Mbina017/koub-site`, `app-api.php`) must be installed. Until then, sign-in shows “The app API isn't on this store yet”.
 
+## Marketing videos
+Motion graphics for koubbh.com live in `motion/` (Remotion). `cd motion && npm install && npm run render -- HowToOrder` writes `motion/out/HowToOrder.mp4`. How to make new ones: `.claude/skills/koub-motion/SKILL.md`.
+
 ## Run it
 ```sh
 npm install
