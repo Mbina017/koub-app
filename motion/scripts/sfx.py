@@ -140,6 +140,114 @@ def upbeat(d):
     return tr.buf
 
 
+def saw(f, x, n=12):
+    """Band-limited saw (first n harmonics) so it doesn't alias."""
+    y = np.zeros_like(x)
+    for h in range(1, n + 1):
+        if f * h > SR / 2.2: break
+        y += np.sin(2 * np.pi * f * h * x) / h
+    return y
+
+def supersaw(m, d, voices=(-0.12, 0.0, 0.11)):
+    x = secs(d)
+    return sum(saw(midi(m + c), x, 10) for c in voices) / len(voices)
+
+def clap_hit():
+    x = secs(0.25); out = np.zeros(len(x))
+    for k, off in enumerate((0, 0.008, 0.017)):
+        i = int(off * SR); n = len(x) - i
+        out[i:] += rng.uniform(-1, 1, n) * np.exp(-secs(n / SR) * (60 if k < 2 else 18))
+    return out - lowpass(out, 0.08)
+
+def punch_kick():
+    x = secs(0.4); f = 50 + 130 * np.exp(-x * 35)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 8)
+    click = rng.uniform(-1, 1, len(x)) * np.exp(-x * 900) * 0.5
+    return np.tanh((body + click) * 1.6)
+
+HOWTO_HITS = (2, 5, 8, 11.5, 15, 19, 22, 25.5)  # step changes in the 30 s cut (timeline.ts WARP.real)
+
+def howto(d=30.0):
+    """120 bpm bright house-pop for the 30 s how-to-order cut.
+    0-2 s: filtered intro and riser; 2 s: drop with the phone; full groove; 25.5 s: outro stab, ring out by 30 s."""
+    tr = Track(d); beat = 0.5; bar = 2.0; drop, outro = 2.0, 25.5
+    prog = [[57, 60, 64, 67], [53, 57, 60, 64], [55, 60, 64, 67], [55, 59, 62, 67]]  # Am7 F C G
+    roots = [45, 41, 48, 43]
+    kick, clap = punch_kick(), clap_hit()
+    hat = rng.uniform(-1, 1, int(0.09 * SR)) * np.exp(-secs(0.09) * 45); hat = hat - lowpass(hat, 0.5)
+    chords = np.zeros((len(tr.buf), 2)); bass = np.zeros(len(tr.buf))
+    c = 0; t = 0.0
+    while t < d:
+        ch, root = prog[c % 4], roots[c % 4]
+        groove = drop <= t < outro
+        # chords: stabs on the off-beats in the groove, a held pad in the intro
+        if t < drop:
+            for k, m in enumerate(ch):
+                s = supersaw(m, bar + 0.3) * np.minimum(1, secs(bar + 0.3) / 0.6)
+                i = int(t * SR); j = min(len(chords), i + len(s)); chords[i:j, k % 2] += s[:j - i] * 0.16
+        elif t < outro:
+            for st in (0.5, 1.5, 2.5, 3.0) if c % 2 else (0.5, 1.5, 2.5, 3.5):
+                for k, m in enumerate(ch):
+                    x = secs(0.42); s = supersaw(m, 0.42) * np.exp(-x * 5) * np.minimum(1, x / 0.004)
+                    i = int((t + st * beat) * SR); j = min(len(chords), i + len(s)); chords[i:j, k % 2] += s[:j - i] * 0.2
+        if groove:
+            for b in range(4):
+                tr.add(t + b * beat, kick, 0.55)
+                tr.add(t + b * beat + beat / 2, hat, 0.09, pan=0.3)
+                tr.add(t + b * beat + beat / 4, hat, 0.03, pan=-0.3)
+            tr.add(t + beat, clap, 0.28); tr.add(t + 3 * beat, clap, 0.28)
+            for e in range(8):  # rolling bass, octave on the off-beat
+                x = secs(beat / 2 * 0.9); m = root - 12 + (12 if e % 2 else 0)
+                s = (np.sin(2 * np.pi * midi(m) * x) + 0.3 * saw(midi(m), x, 6)) * np.minimum(1, x / 0.004) * np.exp(-x * 4)
+                i = int((t + e * beat / 2) * SR); j = min(len(bass), i + len(s)); bass[i:j] += s[:j - i] * 0.33
+            # pluck hook on top
+            hook = [ch[3] + 12, ch[2] + 12, ch[1] + 12, ch[2] + 12, ch[3] + 12, ch[2] + 24 - 12, ch[1] + 12, ch[0] + 12]
+            for e, m in enumerate(hook):
+                if c % 2 == 0 or e < 6:
+                    tr.add(t + e * beat / 2, pluck(m, 0.4), 0.1, pan=0.4 if e % 2 else -0.4)
+        t += bar; c += 1
+    # sidechain pump on chords and bass from the kick grid
+    tt = np.arange(len(tr.buf)) / SR; ph = (tt % beat) / beat
+    pump = np.where((tt >= drop) & (tt < outro), 0.35 + 0.65 * np.minimum(1, ph / 0.45), 1.0)
+    for ch in range(2):
+        chords[:, ch] = lowpass(chords[:, ch], 0.22)
+    # intro: open the filter as the riser climbs
+    n0 = int(drop * SR); sweep = lowpass(chords[:n0, 0] + chords[:n0, 1], 0.05)
+    chords[:n0, 0] = chords[:n0, 1] = sweep * np.linspace(0.6, 1.4, n0)
+    tr.buf[:, 0] += chords[:, 0] * pump + bass * pump; tr.buf[:, 1] += chords[:, 1] * pump + bass * pump
+    # outro: a big chord stab that rings out, then a final small tag
+    for k, m in enumerate([57, 60, 64, 67, 72]):
+        x = secs(d - outro); s = supersaw(m, d - outro) * np.exp(-x * 0.55) * np.minimum(1, x / 0.004)
+        tr.add(outro, lowpass(s, 0.3), 0.11, pan=-0.3 + k * 0.15)
+    tr.add(outro, kick, 0.5); tr.add(outro, clap, 0.3)
+    for k, m in enumerate((72, 76, 79, 84)):
+        tr.add(28.0 + k * 0.08, bell(midi(m), 1.8), 0.07, pan=-0.2 + k * 0.13)
+    tr.add(28.0, kick, 0.4)
+    return tr.buf
+
+
+# ---------------- transition effects for the 30 s cut ----------------
+def riser(d=2.0):
+    x = secs(d); n = len(x); w = rng.uniform(-1, 1, n); k = np.linspace(0.01, 0.5, n)
+    y = np.empty(n); a = 0.0
+    for i in range(n):
+        a += k[i] * (w[i] - a); y[i] = a
+    tone = np.sin(2 * np.pi * np.cumsum(200 + 900 * (x / d) ** 2) / SR) * 0.25
+    return (y + tone) * (x / d) ** 2
+
+def impact():
+    x = secs(1.4); f = 40 + 80 * np.exp(-x * 8)
+    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 3.5)
+    air = lowpass(rng.uniform(-1, 1, len(x)), 0.15) * np.exp(-x * 6) * 0.6
+    return np.tanh((sub + air) * 1.4)
+
+def swish():
+    return whoosh(0.32, 0.08, 0.6)
+
+def sparkle():
+    return mix_at([(k * 0.045, bell(midi(m), 0.9), 0.6) for k, m in enumerate((84, 88, 91, 96, 100))], 1.3)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     music_len = float(sys.argv[1]) if len(sys.argv) > 1 else 60
@@ -151,10 +259,15 @@ if __name__ == '__main__':
     save('pop.wav', pop())
     save('success.wav', mix_at([(k * 0.09, bell(midi(m)), 1) for k, m in enumerate((74, 78, 81, 86))], 2.2))
     save('notify.wav', mix_at([(0, bell(midi(88), 0.8), 1), (0.13, bell(midi(93), 0.9), 1)], 1.1))
-    for name, fn in (('music-cafe', lofi), ('music-upbeat', upbeat)):
+    # New sounds come after the older ones so the shared random stream (and the older files) stay the same.
+    for name, fn in (('music-cafe', lofi), ('music-upbeat', upbeat), ('music-howto', lambda d: howto(30.0))):
         wav = os.path.join(OUT, name + '.wav')
         save(name + '.wav', fn(music_len))
         # Music ships as MP3 to keep the repo small; effects stay WAV (tiny, sample-accurate).
         os.system(f'ffmpeg -loglevel error -y -i "{wav}" -c:a libmp3lame -b:a 192k "{os.path.join(OUT, name + ".mp3")}"')
         os.remove(wav)
+    save('riser.wav', riser())
+    save('impact.wav', impact())
+    save('swish.wav', swish())
+    save('sparkle.wav', sparkle())
     print('wrote', sorted(os.listdir(OUT)))

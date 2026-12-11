@@ -1,9 +1,25 @@
 import type {Tap} from '../../components/Finger';
 import type {Cue} from '../../components/Sound';
 
-// The whole video as a script, in seconds. Change timings here, not inside the screens.
+// The whole video as a script, in "story seconds". Change timings here, not inside the screens.
+// WARP maps real video seconds to story seconds, so the cut can be faster or slower without touching any scene.
+// Story keys are the step boundaries; real keys land on the beat of music-howto.mp3 (120 bpm, beat = 0.5 s).
+export const WARP = {
+  story: [0, 3.4, 8, 12.5, 18, 23.5, 30, 34.5, 39.5, 45],
+  real: [0, 2, 5, 8, 11.5, 15, 19, 22, 25.5, 30],
+};
+const interp = (x: number, xs: number[], ys: number[]) => {
+  if (x <= xs[0]) return ys[0] + (x - xs[0]) * (ys[1] - ys[0]) / (xs[1] - xs[0]);
+  for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (x - xs[i - 1]) * (ys[i] - ys[i - 1]) / (xs[i] - xs[i - 1]);
+  const n = xs.length - 1; return ys[n] + (x - xs[n]) * (ys[n] - ys[n - 1]) / (xs[n] - xs[n - 1]);
+};
+/** Real video seconds → story seconds. */
+export const toStory = (real: number) => interp(real, WARP.real, WARP.story);
+/** Story seconds → real video seconds (for sound cues). */
+export const toReal = (story: number) => interp(story, WARP.story, WARP.real);
+
 export const HOW_TO_ORDER = {
-  total: 45,
+  total: 45, // story length; the video is WARP.real.at(-1) long
   phone: {enter: 3.35, exit: 39.6},
   url: {from: 3.9, to: 5.0},
   steps: {
@@ -42,13 +58,22 @@ const typing = (a: number, b: number, seed: number): Cue[] => {
   while (t < b) { out.push({at: t, file: `audio/tick-${(i++ % 4) + 1}.wav`, volume: 0.8}); t += 0.07 + ((i * 37) % 5) * 0.01; }
   return out;
 };
-export const CUES: Cue[] = [
-  ...[3.2, 4.95, 12.35, 17.85, 23.35, 29.85, 34.35, 39.45].map((at) => ({at, file: 'audio/whoosh.wav', volume: 0.7})),
-  {at: T.product.swipe[0], file: 'audio/swipe.wav', volume: 0.6},
+// Sound cues are written in story seconds and moved onto the real (warped) clock here.
+const STORY_CUES: Cue[] = [
+  {at: 0, file: 'audio/riser.wav', volume: 0.55},
+  {at: T.phone.enter, file: 'audio/impact.wav', volume: 0.8},
+  ...[4.95, 7.95, 12.35, 17.85, 23.35, 29.85, 34.35].map((at) => ({at, file: 'audio/swish.wav', volume: 0.55})),
+  {at: T.product.swipe[0], file: 'audio/swipe.wav', volume: 0.5},
   ...TAPS.map((p) => ({at: p.t - 0.02, file: 'audio/tap.wav'})),
   ...typing(T.url.from, T.url.to, 0), ...typing(24.3, 25.2, 1), ...typing(25.6, 26.4, 2), ...typing(27.7, 29.0, 3),
   {at: T.product.badge, file: 'audio/pop.wav'},
   {at: 19.7, file: 'audio/pop.wav'},
-  {at: T.thanks.check + 0.1, file: 'audio/success.wav'},
+  {at: T.thanks.check + 0.1, file: 'audio/success.wav', volume: 0.8},
+  {at: T.thanks.check + 0.15, file: 'audio/sparkle.wav', volume: 0.5},
   {at: T.thanks.notif[0], file: 'audio/notify.wav'},
+  {at: T.steps.outro[0], file: 'audio/impact.wav', volume: 0.6},
+  {at: T.steps.outro[0] + 1.1, file: 'audio/sparkle.wav', volume: 0.4},
 ];
+export const CUES: Cue[] = STORY_CUES.map((c) => ({...c, at: Math.max(0, toReal(c.at))}));
+/** Real length of the cut, in seconds. */
+export const REAL_LENGTH = WARP.real[WARP.real.length - 1];

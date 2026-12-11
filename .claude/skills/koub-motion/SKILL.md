@@ -15,9 +15,9 @@ motion/
   src/brand/tokens.ts              colors, fonts, sizes (reel 1080×1920, square, portrait), FPS 30
   src/brand/fonts.ts               loads IBM Plex Sans Arabic, Cormorant, Manrope, Noto Sans Arabic
   src/lib/anim.ts                  time helpers: seg, easeOut, back, press, typed, inOut…
-  src/components/                  Stage (background), Heading, Phone (+ devToStage), Finger, Sound (Music, Cues)
+  src/components/                  Stage (background + vignette), Heading (+ StepProgress), Phone (+ devToStage), Camera, Finger, Sound (Music, Cues)
   src/compositions/HowToOrder/     reference video: how to order on koubbh.com
-    timeline.ts                    the script: every time in seconds, taps, sound cues
+    timeline.ts                    the script: every time in story seconds, WARP (story → real clock), taps, sound cues
     copy.ts                        on-screen text, products, bhd() money format
     screens/                       phone pages (shop, product, bag, details, payment, thank you)
   public/                          fonts, brand/logo.png, img/mugs (cutouts), img/product, audio
@@ -31,7 +31,7 @@ motion/
 npm install                         # first time in a session
 npm run typecheck
 npm run sfx -- 60                   # regenerate audio (60 s of music)
-npm run render -- HowToOrder        # → out/HowToOrder.mp4 (~1.5 min for 45 s)
+npm run render -- HowToOrder        # → out/HowToOrder.mp4 (~1 min for the 30 s cut)
 npm run render -- HowToOrder out/x.mp4 --frames=300-420   # render part of it while iterating
 npm run studio                      # live preview with a timeline (needs a browser)
 ```
@@ -42,9 +42,10 @@ npm run studio                      # live preview with a timeline (needs a brow
 
 1. Agree the script first: scenes, on-screen text, length, size. Arabic first; English only if asked.
 2. Copy `src/compositions/HowToOrder` to `src/compositions/<Name>`, keep what fits, register it in `Root.tsx` with the size from `SIZES`.
-3. Put every time in `timeline.ts`. Scenes read `t = frame / fps` and use `seg()`/easings. No CSS transitions or `Math.random()`: each frame must render the same every time.
-4. Sound: add `Cues` at the moments things happen (tap, whoosh on page change, tick while typing, pop when something lands, success, notify) and one `Music` bed at volume 0.4–0.6.
-5. Render, then check frames before sending (see Verify).
+3. Put every time in `timeline.ts`. To make a cut faster or slower, change `WARP` (story keyframes → real seconds), not the scenes: the screens read `toStory(frame / fps)`, sound cues go through `toReal()`, and the composition length is `REAL_LENGTH`. Put the real keyframes on the music's beat grid (0.5 s at 120 bpm) so scene changes hit the beat. Scenes use `seg()`/easings on that t. No CSS transitions or `Math.random()`: each frame must render the same every time.
+4. Look: headings wipe in right-to-left with a step pill, `StepProgress` shows where we are, `Camera` gives the phone a slow 3D drift and a small push on taps; keep finger and flying elements inside `Camera` so their coordinates stay right.
+5. Sound: add `Cues` at the moments things happen (tap, whoosh on page change, tick while typing, pop when something lands, success, notify) and one `Music` bed at volume 0.4–0.6.
+6. Render, then check frames before sending (see Verify).
 
 ## Brand rules
 
@@ -67,7 +68,8 @@ npm run studio                      # live preview with a timeline (needs a brow
 
 ## Music and sound
 
-- All audio is synthesized by `scripts/sfx.py`: no licensing questions. Beds: `music-cafe.mp3` (78 bpm lo-fi, default) and `music-upbeat.mp3` (112 bpm). Change the bed in one line: `<Music file="audio/music-upbeat.mp3" />`.
+- All audio is synthesized by `scripts/sfx.py`: no licensing questions. Beds: `music-howto.mp3` (120 bpm house-pop written for the 30 s how-to cut: riser, drop at 2 s, outro stab at 25.5 s, used now), `music-cafe.mp3` (78 bpm lo-fi) and `music-upbeat.mp3` (112 bpm loop). Transition sounds: `riser`, `impact`, `swish`, `sparkle`.
+- A bed written for one cut (like `howto()` in `sfx.py`) has its hits listed in seconds; if you change that cut's `WARP`, move the hits to match. Change the bed in one line: `<Music file="audio/music-upbeat.mp3" />`.
 - A track from the user is fine if they hold the rights: put it in `public/audio/` and point `Music` at it. Never pull music from the web.
 - The Higgsfield connector can generate music or find sound effects if the user wants something richer; it spends their credits, so ask first.
 

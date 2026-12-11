@@ -17,5 +17,6 @@ export const Stage = ({t, children, css}: {t: number; children: ReactNode; css?:
     <div style={{position: 'absolute', width: 760, height: 760, borderRadius: '50%', background: color.greenBg, bottom: -320, left: -320,
       transform: `translate(${Math.cos(t * 0.3) * 30}px,${Math.sin(t * 0.22) * 30}px)`}} />
     {children}
+    <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(43,36,29,.10) 100%)'}} />
   </AbsoluteFill>
 );
