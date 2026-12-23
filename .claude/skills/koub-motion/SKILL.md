@@ -102,3 +102,10 @@ The owner supplied `.claude/skills/video-sound` (hits + a soft synthesized bed, 
 - Every reel has five parts: hook (0–3 s, no greeting, moving first frame with text), one clear value, one open question, the payoff in the last third, one call to action.
 - Trial Reels: Instagram shows them to non-followers first. For a reel that works, make 5 versions that differ only in the first 3 s hook (question, number, shock, story, challenge), post one per day as Trial, compare after ~24 h, share the winner to followers.
 - KOUB hook ideas (check every fact before use): «هدية بحرينية بـ 8.5 د.ب؟» · «أي مدينة أنت؟ المحرق ولا الرفاع؟» · «كوبك يوصلك لين بيتك» · «لكل كوب حكاية، وهذي حكايتك» · «اطلب من تلفونك بـ 4 خطوات».
+
+## Motion films with the video-ad-editor engine (no filming)
+
+- Project: `motion/engine/koub-cities/` (project.json, scenes/s1.js, assets). Renders are git-ignored.
+- Render in a cloud session: install the skill (see above), add `--no-sandbox` to Chrome's args in `motion/render.js` when running as root, then
+  `CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome node render.js <project> all --fresh` (30 fps × 30 s ≈ 1 min here).
+- Sound: video-sound `sound.py` hits on each move + the mix line above. No voice unless the owner asks.
