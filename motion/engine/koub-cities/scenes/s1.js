@@ -179,15 +179,15 @@ MOTION.scene({
       X.restore();
     }
 
-    // ═══ 6) الختام 25–30: ختم «كوب» ينطبع + الدعوة
+    // ═══ 6) الختام 25–30: شعار كوب ينطبع + الدعوة
     if (t >= 24.9) {
       const ks = at(t, 25.15, 25.5, 'expoIn');      // الختم ينزل
       const land = 25.5, shake = t > land ? Math.exp(-(t - land) * 9) * Math.sin((t - land) * 70) * 10 : 0;
       if (t > 25.15) {
-        const s = lerp(2.4, 1, ks), rz = lerp(0.5, -0.12, ks);
+        const s = lerp(2.4, 1, ks), rz = lerp(0.5, 0, ks);
         X.save(); X.translate(540 + shake, 520); X.rotate(rz); X.scale(s, s); X.globalAlpha = clamp(ks * 1.4);
         X.shadowColor = 'rgba(0,0,0,.5)'; X.shadowBlur = 40 * ks; X.shadowOffsetY = 16 * ks;
-        X.drawImage(this.postmark, -200, -200, 400, 400); X.restore();
+        const lw = 420, lh = lw * this.logo.height / this.logo.width; X.drawImage(this.logo, -lw / 2, -lh / 2, lw, lh); X.restore();
         if (t > land) { const kr = at(t, land, land + 0.5, 'expoOut'); X.strokeStyle = A(P.acc, 0.6 * (1 - kr)); X.lineWidth = 6; X.beginPath(); X.arc(540, 520, 210 + 160 * kr, 0, 6.2832); X.stroke(); }
       }
       rise('اطلب كوبك الحين', 540, 860, 25.75, 99, { size: 104 });
