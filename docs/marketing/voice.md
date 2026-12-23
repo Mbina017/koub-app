@@ -8,9 +8,10 @@ Only facts the owner has confirmed go here. Fill the blanks with the owner, neve
 
 - **Name:** KOUB (كوب)
 - **Handle:** @koub.bh
-- **What we do, in one sentence:** A Bahraini brand with a kiosk in Riffa that sells cups carrying designs of Bahrain's cities (Manama, Muharraq, Riffa…). (Owner to confirm the full product list.)
+- **What we do, in one sentence:** A Bahraini cup brand, «KOUB — Carry Your Story», with a kiosk at Al Reem Center, Riffa: mugs and cups carrying Bahrain's cities (Manama, Muharraq, Riffa, Al Hidd…) and GCC designs (Saudi, Qatar/Doha, UAE), plus coffee at the kiosk (the account hired baristas).
+- **Seen at (from our own posts):** Heritage Village (Dec), Noon Jeem concept store in Muharraq Nights, Bahrain International Airport market.
 - **Who we are talking to:** People in Bahrain who want a local gift or a cup that carries their city. (Owner to sharpen.)
-- **What we sell:** City-design cups at 8.5 BHD on koubbh.com. (Owner to add the rest.)
+- **What we sell:** City and GCC mugs/cups (city cup 8.5 BHD) on koubbh.com and at the kiosk. (Owner to confirm other prices.)
 
 ## What we sound like
 
@@ -20,7 +21,7 @@ Only facts the owner has confirmed go here. Fill the blanks with the owner, neve
 - **Voiceover or to-camera:** no voice so far; motion graphics with on-screen text and sound effects.
 - **Brand line:** «لكل كوب حكاية» / CARRY YOUR STORY.
 - **Words we would never say:** (owner to fill)
-- **Emoji in captions:** (owner to fill)
+- **Emoji in captions:** one, usually 🤎 (from our captions)
 
 ## Off limits
 
@@ -37,3 +38,10 @@ Only facts the owner has confirmed go here. Fill the blanks with the owner, neve
 
 - **Link:** koubbh.com
 - **Keyword CTA:** (not set yet)
+
+## What has worked so far (likes and comments, Oct–Dec 2026; views not available through the connector)
+
+- Median about 26 likes per post.
+- Best: kiosk set-up behind the scenes reel (179 likes, 16 comments), barista hiring post (143, 13), minister visit at the airport market (100), Saudi mug reel (97).
+- Weakest: short product-only reels with a one-word caption (10-19 likes).
+- Lesson: people, behind-the-scenes and GCC/identity mugs beat plain product shots; captions with a question get comments.
