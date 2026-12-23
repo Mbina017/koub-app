@@ -91,3 +91,14 @@ npm run studio                      # live preview with a timeline (needs a brow
 ## Sound design pass (owner's video-sound skill)
 
 The owner supplied `.claude/skills/video-sound` (hits + a soft synthesized bed, mixed with ffmpeg). For a KOUB video: build the hit list from the composition's own cues (step heading lands → `boof`, page change → `low`, tap → `tick`, badge/upsell → `pop`, success/notification → `note`; no whoosh), mix `fx.wav` + `bed.wav` onto the silent-or-existing render (use `alimiter=...:level=disabled`, or it normalizes back to 0 dB), check `analyze.py` shows no silent gaps and max volume stays below 0 dB. Example: `docs/marketing/koub-how-to-order-dark-sound.mp4`.
+
+## Other video skills from the owner (ghalebgi.com, MIT)
+
+- `video-ad-editor` (ghalebgi.com/free/ghalebgi-free-video-skill.zip, 50 MB, so it is not in the repo): talking-head video → 9:16 reel with silences cut and word-timed Arabic captions; also footage montage on the beat and text-to-motion explainers. In a cloud session it lives in `~/.claude/skills/` and is gone with the container: re-download it (unzip, then unzip the inner `video-ad-editor.zip`) into `~/.claude/skills/`. Its AI steps (fal.run, `FAL_KEY`) and Meta hook stats (`META_IG_TOKEN`) are optional and spend/need the owner's keys: ask first.
+- `find-skills` (in `.claude/skills/`): search and install skills from skills.sh; read each skill before installing.
+
+## Hooks and Trial Reels (owner's chosen method)
+
+- Every reel has five parts: hook (0–3 s, no greeting, moving first frame with text), one clear value, one open question, the payoff in the last third, one call to action.
+- Trial Reels: Instagram shows them to non-followers first. For a reel that works, make 5 versions that differ only in the first 3 s hook (question, number, shock, story, challenge), post one per day as Trial, compare after ~24 h, share the winner to followers.
+- KOUB hook ideas (check every fact before use): «هدية بحرينية بـ 8.5 د.ب؟» · «أي مدينة أنت؟ المحرق ولا الرفاع؟» · «كوبك يوصلك لين بيتك» · «لكل كوب حكاية، وهذي حكايتك» · «اطلب من تلفونك بـ 4 خطوات».
