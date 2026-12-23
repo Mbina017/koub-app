@@ -65,6 +65,7 @@ npm run studio                      # live preview with a timeline (needs a brow
 - `koub-exact-scenes--*.webp` carry a "KOUB WEB PREVIEW" watermark: don't use them in videos.
 - Delivery facts in use: free Bahrain delivery from 17 BHD (`delivery.bh_free_from`), free pickup at the Riffa kiosk, GCC delivery by weight. Re-check before reusing.
 
+- Higgsfield spending rule (the owner's standing instruction): every new video is a draft first, at the lowest resolution and the cheapest model that can do the shot (one take, `count: 1`), and you say its cost before generating. Only after the owner approves the draft, make the final (higher resolution or 1080p). Never generate a video without telling the owner the cost first. The plan's unlimited models (Nano Banana, Seedream, GPT Image) are image models only: use them for stills; video always spends credits.
 - AI footage (Higgsfield, spends the owner's credits: quote first, say the cost): use it only for scenes, never for text or the logo. Pin the first and last frames (`start_image`/`end_image`) to composites you made, so every word on screen is ours and sharp, and cut to a sharp version before the camera gets close (Opening: the clip's last frame with the owner's poster warped onto it). People stay faceless (back to camera). The Opening wall is AI-made: never present it as the real kiosk. Costs: seedance 480p draft about 24 credits (start + end frames), 1080p about 128; grok_video_v15_lite 8 s 480p about 8 (start frame only).
 
 ## Privacy (from AGENTS.md)
