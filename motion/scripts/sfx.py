@@ -248,6 +248,42 @@ def sparkle():
     return mix_at([(k * 0.045, bell(midi(m), 0.9), 0.6) for k, m in enumerate((84, 88, 91, 96, 100))], 1.3)
 
 
+# Paper sounds (Opening reel). Own random stream so the sounds above stay byte-identical.
+prng = np.random.default_rng(11)
+
+def tape_rip(d=0.38):
+    """Masking tape pulled off the roll and slapped down: crackly band noise, then a soft thump."""
+    n = int(d * SR); x = secs(d)
+    crackle = (prng.uniform(0, 1, n) < 0.06) * prng.uniform(-1, 1, n)
+    band = lowpass(prng.uniform(-1, 1, n), 0.5) - lowpass(prng.uniform(-1, 1, n), 0.05)
+    env = np.minimum(1, x / 0.01) * np.exp(-x * 7)
+    rip = (crackle * 0.9 + band * 0.5) * env
+    th = secs(0.12); thump = np.sin(2 * np.pi * 110 * th) * np.exp(-th * 40) * 0.8
+    out = np.zeros(n + len(th)); out[:n] += rip; out[n - 300:n - 300 + len(th)] += thump
+    return out
+
+def paper(d=0.6):
+    """A sheet of paper being handled: bursts of filtered noise."""
+    n = int(d * SR); x = secs(d)
+    w = lowpass(prng.uniform(-1, 1, n), 0.35)
+    bursts = np.zeros(n)
+    for t in prng.uniform(0, d * 0.8, 9):
+        i = int(t * SR); m = min(n - i, int(0.07 * SR))
+        bursts[i:i + m] += np.hanning(m) * prng.uniform(0.4, 1)
+    return w * bursts * np.sin(np.pi * x / d)
+
+def stamp():
+    """A rubber stamp hitting paper on a wall."""
+    x = secs(0.35)
+    body = np.sin(2 * np.pi * np.cumsum(90 + 120 * np.exp(-x * 30)) / SR) * np.exp(-x * 14)
+    slap = lowpass(prng.uniform(-1, 1, len(x)), 0.4) * np.exp(-x * 60)
+    return np.tanh((body + slap * 0.8) * 1.6)
+
+
+if __name__ == '__main__' and sys.argv[1:] == ['paper']:
+    save('tape.wav', tape_rip()); save('paper.wav', paper()); save('stamp.wav', stamp())
+    print('wrote tape.wav paper.wav stamp.wav'); sys.exit(0)
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     music_len = float(sys.argv[1]) if len(sys.argv) > 1 else 60

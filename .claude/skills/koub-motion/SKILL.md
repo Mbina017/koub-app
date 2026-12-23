@@ -20,6 +20,9 @@ motion/
     timeline.ts                    the script: every time in story seconds, WARP (story → real clock), taps, sound cues
     copy.ts                        on-screen text, products, bhd() money format
     screens/                       phone pages (shop, product, bag, details, payment, thank you)
+  src/compositions/Opening/        «فتحنا» reel (after a save-the-date reel): poster taped on a wall, push-in, logo. Cuts:
+                                   Opening (all motion, 11 s), OpeningAI (8 s AI clip + same ending, 13 s), OpeningPoster
+                                   (the poster alone for print, 2480 × 3508)
   src/compositions/MenuOrder/      ordering drinks from koubbh.com/shop/menu: real app screenshots (menu, item sheet, basket, car pickup), pay, order page
   public/                          fonts, brand/logo.png, img/mugs (cutouts), img/product, img/menu (drink photos), audio
   scripts/sfx.py                   synthesizes all sound effects and music beds into public/audio
@@ -62,6 +65,8 @@ npm run studio                      # live preview with a timeline (needs a brow
 - Café menu: the approved menu is **koubbh.com/shop/menu**, the app's own screen (koub-app-private `src/app/shop/menu.tsx`, served by its web build; `/menu` redirects there). The theme's `/menu` page (`menu-page.php`, `.m-v3`) is the OLD menu: never draw from it. Get the screens by running the app's web build locally and screenshotting it (`motion/scripts/app-menu/README.md`), never by placing an order. Pay goes to the payment provider's own page: don't draw or imitate it, use a plain KOUB-styled stand-in. The order page after paying is koub-site `shop-bar.php` `/o/`. Drink photos: `assets/koub-menu-photos-stone-v2/`. Menu prices come from the same store API (`MENU-*` SKUs) and show with 3 decimals (`1.800 د.ب`), as the menu page does. Online menu ordering is behind owner switches (`koub_menu_open`, `koub_menu_to_loyalty`, `koub_ahead`); check it is open before publishing a menu video. Never show bean names (customers see origins), owner/POS controls or the cash test link.
 - `koub-exact-scenes--*.webp` carry a "KOUB WEB PREVIEW" watermark: don't use them in videos.
 - Delivery facts in use: free Bahrain delivery from 17 BHD (`delivery.bh_free_from`), free pickup at the Riffa kiosk, GCC delivery by weight. Re-check before reusing.
+
+- AI footage (Higgsfield, spends the owner's credits: quote first, say the cost): use it only for scenes, never for text or the logo. Pin the first and last frames (`start_image`/`end_image`) to composites you made, so every word on screen is ours and sharp, and cut to the vector version before the camera gets close. The Opening wall plate is AI-made: never present it as the real kiosk. A 480p draft costs about 24 credits; 1080p finalizing about 128.
 
 ## Privacy (from AGENTS.md)
 
