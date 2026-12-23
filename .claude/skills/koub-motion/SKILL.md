@@ -20,9 +20,8 @@ motion/
     timeline.ts                    the script: every time in story seconds, WARP (story → real clock), taps, sound cues
     copy.ts                        on-screen text, products, bhd() money format
     screens/                       phone pages (shop, product, bag, details, payment, thank you)
-  src/compositions/Opening/        «فتحنا» reel (after a save-the-date reel): poster taped on a wall, push-in, logo. Cuts:
-                                   Opening (all motion, 11 s), OpeningAI (8 s AI clip + same ending, 13 s), OpeningPoster
-                                   (the poster alone for print, 2480 × 3508)
+  src/compositions/Opening/        opening-soon reel (after a save-the-date reel): a man, back to camera, straightens the
+                                   owner's crooked poster (8 s AI clip), push-in on a sharp plate of the real poster, logo
   src/compositions/MenuOrder/      ordering drinks from koubbh.com/shop/menu: real app screenshots (menu, item sheet, basket, car pickup), pay, order page
   public/                          fonts, brand/logo.png, img/mugs (cutouts), img/product, img/menu (drink photos), audio
   scripts/sfx.py                   synthesizes all sound effects and music beds into public/audio
@@ -66,7 +65,7 @@ npm run studio                      # live preview with a timeline (needs a brow
 - `koub-exact-scenes--*.webp` carry a "KOUB WEB PREVIEW" watermark: don't use them in videos.
 - Delivery facts in use: free Bahrain delivery from 17 BHD (`delivery.bh_free_from`), free pickup at the Riffa kiosk, GCC delivery by weight. Re-check before reusing.
 
-- AI footage (Higgsfield, spends the owner's credits: quote first, say the cost): use it only for scenes, never for text or the logo. Pin the first and last frames (`start_image`/`end_image`) to composites you made, so every word on screen is ours and sharp, and cut to the vector version before the camera gets close. The Opening wall plate is AI-made: never present it as the real kiosk. A 480p draft costs about 24 credits; 1080p finalizing about 128.
+- AI footage (Higgsfield, spends the owner's credits: quote first, say the cost): use it only for scenes, never for text or the logo. Pin the first and last frames (`start_image`/`end_image`) to composites you made, so every word on screen is ours and sharp, and cut to a sharp version before the camera gets close (Opening: the clip's last frame with the owner's poster warped onto it). People stay faceless (back to camera). The Opening wall is AI-made: never present it as the real kiosk. Costs: seedance 480p draft about 24 credits (start + end frames), 1080p about 128; grok_video_v15_lite 8 s 480p about 8 (start frame only).
 
 ## Privacy (from AGENTS.md)
 
