@@ -1,5 +1,6 @@
 import {Composition} from 'remotion';
 import {HowToOrder, REAL_LENGTH} from './compositions/HowToOrder';
+import {HowToOrderDark} from './compositions/HowToOrder/Dark';
 import {MenuOrder, MENU_ORDER} from './compositions/MenuOrder';
 import {Opening, openingFrames} from './compositions/Opening';
 import {CupStory, cupStoryFrames} from './compositions/CupStory';
@@ -16,6 +17,8 @@ export const RemotionRoot = () => (
       width={SIZES.reel.width}
       height={SIZES.reel.height}
     />
+    <Composition id="HowToOrderDark" component={HowToOrderDark} durationInFrames={Math.round(REAL_LENGTH * FPS)} fps={FPS}
+      width={SIZES.reel.width} height={SIZES.reel.height} />
     <Composition
       id="MenuOrder"
       component={MenuOrder}

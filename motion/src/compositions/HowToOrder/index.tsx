@@ -67,7 +67,7 @@ const Outro = ({t}: {t: number}) => {
 };
 
 /** The mug photo flying from the product page into the bag icon. */
-const Fly = ({t}: {t: number}) => {
+export const Fly = ({t}: {t: number}) => {
   const [a, b] = T.product.fly; const f = seg(t, a, b);
   if (f <= 0 || f >= 1) return null;
   const e = easeInOut(f), p0 = devToStage(FLY.from[0], FLY.from[1]), p1 = devToStage(FLY.to[0], FLY.to[1]);
