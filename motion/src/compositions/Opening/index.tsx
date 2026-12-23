@@ -5,16 +5,16 @@ import {Cues, type Cue} from '../../components/Sound';
 
 loadBrandFonts();
 
-// Opening-soon reel, after a save-the-date reel: the owner's poster hangs crooked on a wall, a man (back to the
-// camera, face never shown) straightens it and walks off, the camera pushes in to read it, then the logo.
-//   public/img/opening/ai.mp4    8 s AI clip (Higgsfield, 400×736). Its first frame is our composite of the
+// Opening-soon reel, after a save-the-date reel: the owner's poster hangs crooked on a wall, a man walking along the wall
+// (side and back to the camera) straightens it in one move and walks on, the camera pushes in to read it, then the logo.
+//   public/img/opening/ai.mp4    8 s AI clip (Higgsfield seedance, 480×854, first and last frames pinned). Its first frame is our composite of the
 //                                 owner's poster, so the start is exact; the small print later is AI-blurred.
 //   public/img/opening/plate.jpg the clip's last frame with the owner's real poster warped onto it
 //                                 (scratchpad plate.py), so the push-in reads sharp, real text.
 // The wall is AI-made: no real kiosk is shown or implied.
 
 const T = {clipEnd: 8.0, push: 8.0, hold: 10.0, outro: 10.7, total: 13.4};
-const CX = 532, CY = 912; // poster centre on the 1080 × 1920 plate
+const CX = 513, CY = 846; // poster centre on the 1080 × 1920 plate
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
@@ -61,15 +61,14 @@ export const Opening = () => {
   const t = frame / fps;
   // Camera: locked off for the clip, then a push-in onto the poster to read it.
   const push = ramp(t, T.push, T.hold, Easing.inOut(Easing.cubic));
-  const scale = 1 + push * 0.5 + ramp(t, T.hold, T.outro + 0.3, Easing.linear) * 0.04;
+  const scale = 1 + push * 0.75 + ramp(t, T.hold, T.outro + 0.3, Easing.linear) * 0.04;
   const toOutro = ramp(t, T.outro - 0.25, T.outro + 0.25);
   const cues: Cue[] = [
-    // Timed to the clip: he lifts the loose corner, straightens the sheet, presses the corners and smooths it.
-    {at: 2.0, file: 'audio/paper.wav', volume: 0.8},
-    {at: 2.7, file: 'audio/paper.wav', volume: 0.6},
-    {at: 3.1, file: 'audio/tape.wav', volume: 0.6},
-    {at: 4.2, file: 'audio/tape.wav', volume: 0.55},
-    {at: 4.9, file: 'audio/paper.wav', volume: 0.45},
+    // Timed to the clip: he walks in from the left, swings the poster straight, presses it once, walks off right.
+    {at: 2.4, file: 'audio/paper.wav', volume: 0.8},
+    {at: 3.2, file: 'audio/paper.wav', volume: 0.6},
+    {at: 4.1, file: 'audio/tape.wav', volume: 0.6},
+    {at: 4.5, file: 'audio/paper.wav', volume: 0.4},
     {at: T.push, file: 'audio/riser.wav', volume: 0.35},
     {at: T.outro - 0.3, file: 'audio/swish.wav', volume: 0.6},
     {at: T.outro, file: 'audio/impact.wav', volume: 0.55},
