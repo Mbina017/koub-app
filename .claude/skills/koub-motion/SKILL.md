@@ -87,3 +87,7 @@ npm run studio                      # live preview with a timeline (needs a brow
 2. Extract frames at every scene change and tap with ffmpeg (`ffmpeg -ss <t> -i out/X.mp4 -frames:v 1 f.png`), tile them into a contact sheet and look: overlapping text, clipped Arabic, finger off target, blank frames.
 3. Check audio: `ffmpeg -i out/X.mp4 -af volumedetect -vn -f null -` (mean about −20 dB, max ≤ 0). You can't listen; say so and ask the user to.
 4. Send the MP4 with SendUserFile. Deliverables go to `docs/marketing/` only when the user wants them in the repo.
+
+## Sound design pass (owner's video-sound skill)
+
+The owner supplied `.claude/skills/video-sound` (hits + a soft synthesized bed, mixed with ffmpeg). For a KOUB video: build the hit list from the composition's own cues (step heading lands → `boof`, page change → `low`, tap → `tick`, badge/upsell → `pop`, success/notification → `note`; no whoosh), mix `fx.wav` + `bed.wav` onto the silent-or-existing render, check `analyze.py` shows no silent gaps and max volume stays below 0 dB. Example: `docs/marketing/koub-how-to-order-dark-sound.mp4`.
