@@ -1,6 +1,6 @@
 /* KOUB — «أي مدينة أنت؟» ريل موشن 30 ث بلا تصوير ولا صوت كلام.
-   هوك ← كوب 3D بتصميم الغلاف ← المدن الثلاث ← تشويق ← الطلب من التلفون ← الختم والدعوة.
-   الحقائق: الكوب 8.5 د.ب، توصيل مجاني داخل البحرين للطلبات من 17 د.ب، الطلب من koubbh.com. */
+   هوك ← ماقات كوب الحقيقية ← المدن الثلاث ← تشويق ← الطلب من التلفون ← الختم والدعوة.
+   الحقائق: الماق 8.5 د.ب، توصيل مجاني داخل البحرين للطلبات من 17 د.ب، الطلب من koubbh.com. */
 MOTION.scene({
   id: 's1', start: 0, end: 30,
 
@@ -11,10 +11,10 @@ MOTION.scene({
 
     // قصاصات الطوابع من ملف الغلاف (إحداثيات الصورة 2350×1350)
     const crop = (x, y, w, h) => { const c = mk(w, h); c.getContext('2d').drawImage(sleeve, x, y, w, h, 0, 0, w, h); return c; };
-    this.stamps = [
-      { c: crop(96, 390, 680, 880), ar: 'المحرق', en: 'MUHARRAQ', tilt: -0.06 },
-      { c: crop(600, 86, 770, 860), ar: 'الرفاع', en: 'AR’ RIFFA', tilt: 0.05 },
-      { c: crop(1566, 340, 710, 860), ar: 'المنامة', en: 'MANAMA', tilt: -0.04 },
+    this.cities = [
+      { k: 'M', ar: 'المحرق', en: 'MUHARRAQ', tilt: -0.05 },
+      { k: 'R', ar: 'الرفاع', en: 'AR’ RIFFA', tilt: 0.04 },
+      { k: 'N', ar: 'المنامة', en: 'MANAMA', tilt: -0.03 },
     ];
     // ختم «كوب» الدائري
     const pm = mk(440, 440), g = pm.getContext('2d');
@@ -26,27 +26,8 @@ MOTION.scene({
     lx.drawImage(lg, 0, 0); lx.globalCompositeOperation = 'source-in'; lx.fillStyle = P.ink; lx.fillRect(0, 0, lc.width, lc.height);
     this.logo = lc;
 
-    // ── الكوب 3D: كوب ورق + غلاف الطوابع + غطا
-    this.st = ctx.stage3D({ fov: 30, camera: [0, 0.25, 9], lookAt: [0, -0.1, 0], env: 'room', tone: 'neutral', exposure: 1.05 });
-    const cup = new THREE.Group();
-    const prof = [];
-    for (let i = 0; i <= 24; i++) { const y = -1.3 + 2.6 * i / 24; prof.push(new THREE.Vector2(0.86 + 0.1077 * y, y)); }
-    prof.push(new THREE.Vector2(1.04, 1.32), new THREE.Vector2(1.04, 1.36));
-    const paper = new THREE.MeshStandardMaterial({ color: P.hi, roughness: 0.7, envMapIntensity: 0.55 });
-    cup.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 96), paper));
-    const base = new THREE.Mesh(new THREE.CircleGeometry(0.72, 64), paper); base.rotation.x = Math.PI / 2; base.position.y = -1.3; cup.add(base);
-    const tex = new THREE.Texture(sleeve); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = 2; tex.anisotropy = 8; tex.needsUpdate = true;
-    const rr = y => 0.86 + 0.1077 * y + 0.014;
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(rr(0.62), rr(-0.86), 1.48, 128, 1, true),
-      new THREE.MeshStandardMaterial({ map: tex, roughness: 0.62, envMapIntensity: 0.5 }));
-    band.position.y = -0.12; cup.add(band);
-    const lidM = new THREE.MeshStandardMaterial({ color: '#3A2C23', roughness: 0.38, envMapIntensity: 0.7 });
-    const lid = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.08, 0.14, 96), lidM); lid.position.y = 1.42; cup.add(lid);
-    const dome = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.98, 0.16, 96), lidM); dome.position.y = 1.56; cup.add(dome);
-    const sip = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.03, 0.12), new THREE.MeshStandardMaterial({ color: '#120D0A' })); sip.position.set(0, 1.645, 0.55); cup.add(sip);
-    const key = new THREE.DirectionalLight('#FFF1DE', 1.6); key.position.set(-3, 4, 5); this.st.add(key);
-    const rim = new THREE.DirectionalLight('#C49A68', 1.1); rim.position.set(4, 1, -3); this.st.add(rim);
-    this.cup = this.st.add(cup);
+    // ── صور الماقات الحقيقية (منتجات كوب)
+    this.mugs = { M: ctx.img('mugM'), R: ctx.img('mugR'), N: ctx.img('mugN') };
 
     this.dust = ctx.particles2D({ count: 46, seed: 7, spawn: (i, r) => ({ x: r.range(60, 1020), y: r.range(200, 1700), vx: r.gauss() * 6, vy: -r.range(8, 22), r: r.range(1.5, 3.5), color: P.acc, delay: 0, life: 40 }) });
   },
@@ -78,6 +59,24 @@ MOTION.scene({
         return k < 1 ? { clipUp: 'in', dy: (1 - k) * L.size * 1.1 } : {};
       } });
     };
+    // يرسم ماق: ظل تحته + طفو خفيف + لمعة تمر عليه
+    const mug = (key, cx, cy, h, o = {}) => {
+      const I = this.mugs[key]; if (!I) return;
+      const w = h * 0.75, al = o.alpha ?? 1; if (al <= 0) return;
+      const fy = Math.sin(t * 1.6 + (o.ph || 0)) * 8;
+      X.save(); X.globalAlpha = 0.5 * al; X.filter = 'blur(16px)'; X.fillStyle = '#000';
+      X.beginPath(); X.ellipse(cx, cy + h * 0.47, w * 0.36, w * 0.06, 0, 0, 6.2832); X.fill(); X.restore();
+      X.save(); X.globalAlpha = al; X.translate(cx, cy + fy); X.rotate(o.rot || 0);
+      X.drawImage(I, -w / 2, -h / 2, w, h);
+      if (o.sheen != null && o.sheen > 0 && o.sheen < 1) {
+        const c = document.createElement('canvas'); c.width = 300; c.height = 400; const g = c.getContext('2d');
+        g.drawImage(I, 0, 0, 300, 400); g.globalCompositeOperation = 'source-atop';
+        const sx = -150 + 600 * o.sheen, lg = g.createLinearGradient(sx - 60, 0, sx + 60, 0);
+        lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(0.5, 'rgba(255,255,255,0.35)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = lg; g.fillRect(0, 0, 300, 400); X.drawImage(c, -w / 2, -h / 2, w, h);
+      }
+      X.restore();
+    };
     const line = (x0, y0, x1, y1, k, c = P.acc, w = 4) => { if (k > 0) ctx.drawPath(X, [[x0, y0], [x1, y1]], k, { width: w, color: c, cap: 'round' }); };
 
     // ═══ 1) الهوك 0–3.4: «أي مدينة أنت؟»
@@ -91,26 +90,18 @@ MOTION.scene({
       line(700, 1310, 380, 1310, at(t, 0.8, 1.3, 'expoOut') - at(t, 3.0, 3.35, 'expoIn'), A(P.acc, 0.8), 3);
     }
 
-    // ═══ 2) الكوب 3D 3.2–9.3
-    const cupIn = at(t, 3.2, 4.2, 'expoOut'), cupOut = at(t, 8.8, 9.35, 'expoIn');
-    const endIn = at(t, 25.0, 26.0, 'expoOut');
-    if (win(3.2, 9.4) || t >= 25.0) {
-      const hero = t < 10;
-      const k = hero ? cupIn * (1 - cupOut) : endIn;
-      const y = hero ? lerp(-5.2, -0.42, cupIn) + cupOut * 0.4 : lerp(-5, -1.2, endIn);
-      const sc = hero ? lerp(0.55, 0.72, cupIn) * (1 - 0.7 * cupOut) : 0.45;
-      this.cup.position.set(0, y, 0);
-      this.cup.scale.setScalar(Math.max(0.001, sc));
-      this.cup.rotation.set(0.08, (hero ? -1.2 + (t - 3.2) * 0.95 + cupOut * 4 : 0.4 + (t - 25) * 1.1), hero ? 0.05 * (1 - cupIn) : 0);
-      // ظل تحت الكوب
-      const sy = hero ? 1440 + (1 - cupIn) * 400 : 1665;
-      const rw = hero ? 230 : 150; X.save(); X.globalAlpha = 0.45 * k; X.filter = 'blur(18px)'; X.fillStyle = '#000';
-      X.beginPath(); X.ellipse(540, sy, rw, rw * 0.16, 0, 0, 6.2832); X.fill(); X.restore();
-      if (k > 0.001) this.st.draw(X);
-      if (hero) {
-        rise('كل كوب', 540, 300, 3.7, 8.75, { size: 104 });
-        rise('عليه مدينة من البحرين', 540, 420, 4.05, 8.8, { size: 70, color: P.acc, weight: 400 });
-      }
+    // ═══ 2) الماقات 3.2–9.3: ثلاث ماقات تطلع وتتصف
+    if (win(3.2, 9.5)) {
+      const out = at(t, 8.8, 9.35, 'expoIn');
+      [['R', -300, 0.12, -0.08], ['M', 300, 0.24, 0.08], ['N', 0, 0, 0]].forEach(([k, dx, d, r], i) => {
+        const kin = at(t, 3.3 + d, 4.3 + d, 'expoOut');
+        if (kin <= 1e-6) return;
+        const big = k === 'N', h = big ? 780 : 600;
+        const cy = (big ? 1030 : 1080) + (1 - kin) * 1100 - out * 200;
+        mug(k, 540 + dx * (1 + 0.3 * out), cy, h, { alpha: 1 - out, rot: r * (1 + out), ph: i, sheen: big ? (t - 5.2) / 1.3 : null });
+      });
+      rise('كل ماق', 540, 300, 3.7, 8.75, { size: 104 });
+      rise('عليه مدينة من البحرين', 540, 420, 4.05, 8.8, { size: 70, color: P.acc, weight: 400 });
     }
 
     // ═══ 3) المدن 9.2–16.2: ثلاث طوابع، كل وحدة 2.33 ث
@@ -118,24 +109,20 @@ MOTION.scene({
       const T0 = 9.2, D = 2.33;
       const head = at(t, 9.25, 9.8, 'expoOut') * (1 - at(t, 15.8, 16.2, 'expoIn'));
       if (head > 0) {
-        ctx.text(X, 'المدن على الكوب', 540, 285, { family: 'body', weight: 400, size: 52, color: A(P.hi, head), align: 'center' });
+        ctx.text(X, 'المدن على الماق', 540, 285, { family: 'body', weight: 400, size: 52, color: A(P.hi, head), align: 'center' });
         for (let i = 0; i < 3; i++) {
           const on = t >= T0 + i * D;
           X.fillStyle = on ? A(P.acc, head) : A(P.acc, 0.25 * head);
           X.beginPath(); X.arc(540 + (i - 1) * 34, 330, on ? 7 : 5, 0, 6.2832); X.fill();
         }
       }
-      this.stamps.forEach((s, i) => {
+      this.cities.forEach((s, i) => {
         const a = T0 + i * D, b = a + D;
         const kin = at(t, a - 0.1, a + 0.55, 'backOut'), kout = at(t, b - 0.3, b + 0.15, 'expoIn');
         if (kin <= 1e-6 || kout >= 1) return;
-        const w = 600, h = w * s.c.height / s.c.width, cx = 540 + (1 - kin) * 760 - kout * 900, cy = 860;
-        X.save(); X.translate(cx, cy); X.rotate(s.tilt + (1 - kin) * 0.35 - kout * 0.4);
-        const sc = lerp(1.18, 1, at(t, a, a + 0.6, 'expoOut')) * (1 + 0.025 * (t - a)); X.scale(sc, sc);
-        X.shadowColor = 'rgba(0,0,0,.45)'; X.shadowBlur = 50; X.shadowOffsetY = 24;
-        X.fillStyle = '#ECDED4'; X.fillRect(-w / 2 - 16, -h / 2 - 16, w + 32, h + 32);
-        X.shadowColor = 'transparent'; X.drawImage(s.c, -w / 2, -h / 2, w, h);
-        X.restore();
+        const cx = 540 + (1 - kin) * 760 - kout * 900;
+        const sc = lerp(1.12, 1, at(t, a, a + 0.6, 'expoOut')) * (1 + 0.02 * (t - a));
+        mug(s.k, cx, 860, 820 * sc, { rot: s.tilt + (1 - kin) * 0.3 - kout * 0.35, ph: i, sheen: (t - a - 0.5) / 1.1 });
         rise(s.ar, 540, 1395, a + 0.2, b - 0.4, { size: 120 });
         const ke = at(t, a + 0.45, a + 0.9) * (1 - at(t, b - 0.35, b - 0.1));
         if (ke > 0) ctx.text(X, s.en, 540, 1475, { family: 'num', weight: 500, size: 40, color: A(P.acc, ke), dir: 'ltr', align: 'center', letterSpacing: 8 });
@@ -186,7 +173,7 @@ MOTION.scene({
       const kpz = at(t, 22.4, 22.9, 'expoOut');
       if (kpz > 0) {
         const v = (8.5 * at(t, 22.4, 23.2, 'expoOut')).toFixed(1);
-        ctx.text(X, 'الكوب بـ ' + v + ' د.ب', 540, 1360, { family: 'body', weight: 700, size: 78, color: A(P.acc, kpz), align: 'center' });
+        ctx.text(X, 'الماق بـ ' + v + ' د.ب', 540, 1360, { family: 'body', weight: 700, size: 78, color: A(P.acc, kpz), align: 'center' });
       }
       rise('توصيل مجاني داخل البحرين للطلبات من 17 د.ب', 540, 1460, 23.1, 30, { size: 40, color: P.hi, weight: 400, stagger: 0.04 });
       X.restore();
@@ -209,6 +196,10 @@ MOTION.scene({
       line(760, 1005, 320, 1005, at(t, 26.4, 26.9, 'expoOut'), P.acc, 4);
       const kh = at(t, 26.8, 27.3);
       if (kh > 0) ctx.text(X, '@koub.bh', 540, 1065, { family: 'num', weight: 500, size: 42, color: A(P.hi, 0.8 * kh), dir: 'ltr', align: 'center' });
+      [['R', -270, 0], ['N', 0, 0.12], ['M', 270, 0.24]].forEach(([k, dx, d], i) => {
+        const km = at(t, 26.0 + d, 26.9 + d, 'expoOut');
+        if (km > 1e-6) mug(k, 540 + dx, 1330 + (1 - km) * 700, 380, { ph: i + 2, rot: dx * 0.0002 });
+      });
     }
 
     // فلاش خفيف بين الفصول

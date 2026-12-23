@@ -1,10 +1,40 @@
 {
  "name": "koub-cities — أي مدينة أنت؟ (ريل موشن 30 ث بلا صوت)",
- "fps": 30, "width": 1080, "height": 1920,
- "bpm": 100, "beatsPerBar": 4, "beatOffset": 0,
- "palette": { "bg": "#2B211B", "ink": "#F6F2EB", "acc": "#C49A68", "clay": "#805139", "hi": "#ECE2D3", "mut": "#A47A48" },
- "fonts": { "display": "IBM Plex Sans Arabic", "body": "IBM Plex Sans Arabic", "num": "Inter" },
- "images": { "sleeve": "assets/sleeve-stamps.png", "logo": "assets/logo-large.png" },
- "post": { "grain": 0.035, "vignette": 0.3 },
- "scenes": [ { "id": "s1", "file": "scenes/s1.js", "minDur": 30 } ]
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "bpm": 100,
+ "beatsPerBar": 4,
+ "beatOffset": 0,
+ "palette": {
+  "bg": "#2B211B",
+  "ink": "#F6F2EB",
+  "acc": "#C49A68",
+  "clay": "#805139",
+  "hi": "#ECE2D3",
+  "mut": "#A47A48"
+ },
+ "fonts": {
+  "display": "IBM Plex Sans Arabic",
+  "body": "IBM Plex Sans Arabic",
+  "num": "Inter"
+ },
+ "images": {
+  "sleeve": "assets/sleeve-stamps.png",
+  "logo": "assets/logo-large.png",
+  "mugM": "assets/mug-muharraq.webp",
+  "mugR": "assets/mug-riffa.webp",
+  "mugN": "assets/mug-manama.webp"
+ },
+ "post": {
+  "grain": 0.035,
+  "vignette": 0.3
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "file": "scenes/s1.js",
+   "minDur": 30
+  }
+ ]
 }
