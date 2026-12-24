@@ -12,3 +12,5 @@ Built from the official xBloom Studio product photo (xbloom.com, Moonlight White
 
 Higgsfield Element: «X Bloom بيج (رسمي)» (prop). The older element «جهاز X Bloom البيج» was built from wrong images: do not use it.
 How it works: grinder + brewer + scale in one; the drip tray is the scale; the head pours in spirals into a flat-bottom dripper; orange LED shows time and grams.
+| 4-spill-start-medium.png | medium shot, cup lying, spiral pour (start frame) | aa3f245e-3a83-461e-81a1-e984787bfd8d |
+| 5-spill-end-medium.png | medium shot, cup upright filling (end frame) | 1893bcdf-d7c9-451c-9f63-0e9996c93e98 |
