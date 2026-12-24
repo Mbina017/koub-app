@@ -1,13 +1,13 @@
-# Pour-over brewer reference images (beige xBloom)
+# Pour-over brewer reference images (beige xBloom Studio)
 
-AI-generated with Higgsfield (nano_banana_3) from frames of a real phone video of the machine and the beige studio render.
+Built from the official xBloom Studio product photo (xbloom.com, Moonlight White) and recoloured with Higgsfield (nano_banana_3) to the warm beige of KOUB's machine. The drip tray is kept empty so the KOUB cup can be added later.
 
 | File | Use | Higgsfield job |
 |---|---|---|
-| 0-front.jpg | front, clean studio background | 7d1ce501-747a-4506-933a-67c06871bf0b |
-| 1-side.jpg | three-quarter, palm shadows | 7df01a42-e9a1-4dc5-afa6-05ea95334388 |
-| 2-brewing-into-koub.jpg | brewing into the brown KOUB cup | 1b0d24fe-fbd3-4b2c-b2d2-4566e39439c6 |
-| 3-spill-test.jpg | test only: extra red cup crept in, do not use | 44830c6a-4c19-4289-bfb9-1c39a9c4d976 |
+| official-white-front.jpg | official shape reference (xbloom.com) | upload eeab6120-9ff2-4fd5-bd5a-2d6c5dd3d950 |
+| 0-front.jpg | front, clean studio | 6d8f82e3-8878-4d81-892c-1ed4d4ac20c4 |
+| 1-three-quarter.jpg | three-quarter, palm shadows | cd4eeb8f-830d-4bbd-8f79-e5874a39c784 |
+| 2-brewing-closeup.jpg | head pouring into the dripper | 4219715c-073e-441e-bf7a-b6ed8529f5cd |
 
-Higgsfield Element: «جهاز X Bloom البيج» (prop), built from 0, 1 and 2.
+Higgsfield Element: «X Bloom بيج (رسمي)» (prop). The older element «جهاز X Bloom البيج» was built from wrong images: do not use it.
 How it works: grinder + brewer + scale in one; the drip tray is the scale; the head pours in spirals into a flat-bottom dripper; orange LED shows time and grams.
