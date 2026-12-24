@@ -1,15 +1,19 @@
 import cv2, numpy as np, json, os, sys
-D='/tmp/claude-0/s/014759620131/scratchpad/spill/'; OUT=D+'fullp2'; os.makedirs(OUT,exist_ok=True)
+D='/tmp/claude-0/s/014759620131/scratchpad/spill/'; OUT=D+'fullp3'; os.makedirs(OUT,exist_ok=True)
 poses={int(k):v for k,v in json.load(open(D+'poses.json')).items()}
 N=len(os.listdir(D+'full'))
 # smooth poses: static lying 1..80 -> median; static upright >=118 -> pose 126
 arr=np.array([poses[n][:4] for n in range(1,127)])
 lyM=np.median(arr[0:80],0); upM=np.median(arr[117:126],0)
+from scipy.ndimage import gaussian_filter1d
+F=json.load(open(D+'poses_fine.json'))
+seq=np.array([lyM]*40+[F[str(n)][:4] for n in range(81,118)]+[upM]*40,np.float64)
+sm=seq.copy()
+for j,sg in enumerate([1.6,3.0,1.4,1.4]): sm[:,j]=gaussian_filter1d(seq[:,j],sg,mode='nearest')
 def pose(n):
-    if n<=80: return lyM
-    if n>=118: return upM
-    w=[poses[k][:4] for k in range(max(81,n-2),min(117,n+2)+1)]
-    return np.mean(w,0)
+    if n<=78: return lyM
+    if n>=121: return upM
+    return sm[40+(n-81)]
 A=np.load('/tmp/claude-0/s/014759620131/scratchpad/sleeve/design_alpha.npy')
 # design text block (origin 4500,950 crop): x147..772 y83..815 ; frame200 bbox x467..633 y1080..1271
 dx0,dx1,dy0,dy1=147,772,83,815; fx0,fx1,fy0,fy1=467,633,1080,1271
@@ -44,16 +48,19 @@ for n in range(1,N+1):
     cv2.fillConvexPoly(reg,(M@corners)[:2].T.astype(np.int32),1)
     cv2.fillConvexPoly(reg,(M@kcorn)[:2].T.astype(np.int32),1)
     hsv=cv2.cvtColor(img,cv2.COLOR_BGR2HSV); H_,S,V=[hsv[...,i].astype(int) for i in range(3)]
-    hand=((S<60)&(V<165)).astype(np.uint8); hand=cv2.morphologyEx(hand,cv2.MORPH_OPEN,np.ones((11,11),np.uint8))
+    hand=((((H_>=70)&(H_<=140)&(V<150))|(V<32))).astype(np.uint8)
+    hand=cv2.morphologyEx(hand,cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
+    hand=cv2.morphologyEx(hand,cv2.MORPH_CLOSE,np.ones((7,7),np.uint8))
     nn,lab,st,_=cv2.connectedComponentsWithStats(hand); hk=np.zeros_like(hand)
     for i in range(1,nn):
         if st[i,4]>1500: hk[lab==i]=1
-    hand=cv2.dilate(hk,np.ones((7,7),np.uint8))
+    hand=cv2.dilate(hk,np.ones((3,3),np.uint8))
     cof=((S>135)&(H_<30)).astype(np.uint8); cof=cv2.morphologyEx(cof,cv2.MORPH_OPEN,np.ones((3,3),np.uint8))
     nn,lab,st,_=cv2.connectedComponentsWithStats(cof); ck=np.zeros_like(cof)
     for i in range(1,nn):
         if st[i,4]>400: ck[lab==i]=1
     cof=cv2.dilate(ck,np.ones((3,3),np.uint8))
+    if n>95: cof[:]=0
     prot=((hand|cof)>0)
     L=cv2.cvtColor(img,cv2.COLOR_BGR2GRAY).astype(np.float32)
     med=cv2.medianBlur(img,41); ml=cv2.cvtColor(med,cv2.COLOR_BGR2GRAY).astype(np.float32)
@@ -68,7 +75,7 @@ for n in range(1,N+1):
     oldd=cv2.dilate(old,np.ones((11,11),np.uint8))&(~prot).astype(np.uint8)
     clean=cv2.inpaint(img,oldd,7,cv2.INPAINT_TELEA).astype(np.float32)
     aa=(a*(~prot))[...,None]
-    pe=cv2.GaussianBlur(prot.astype(np.float32),(0,0),1.2)
+    pe=cv2.GaussianBlur(prot.astype(np.float32),(0,0),0.8)
     aa=a[...,None]*(1-pe[...,None])
     out=clean*(1-aa)+tc*aa
     # restore protected pixels
