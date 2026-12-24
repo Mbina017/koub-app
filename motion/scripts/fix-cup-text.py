@@ -56,7 +56,7 @@ for i,f in enumerate(files,1):
     blend=sub*(1-fe)+newsub*fe
     sub[~hb]=blend[~hb]
     out[R]=sub
-    wgt=min(1.0,(i-START+1)/5.0)
+    wgt=1.0
     out=img.astype(np.float32)*(1-wgt)+out*wgt
     cv2.imwrite(os.path.join(OUT,os.path.basename(f)),np.clip(out,0,255).astype(np.uint8))
 print('ok',W,H,ox,oy,bg)
