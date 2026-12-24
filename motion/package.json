@@ -1,0 +1,21 @@
+{
+  "name": "koub-motion",
+  "private": true,
+  "description": "KOUB motion graphics, built with Remotion. See .claude/skills/koub-motion/SKILL.md",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "sfx": "python3 scripts/sfx.py",
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
