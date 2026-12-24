@@ -1,5 +1,5 @@
 import cv2, numpy as np, json, os, sys
-D='/tmp/claude-0/s/014759620131/scratchpad/spill/'; OUT=D+'fullp'; os.makedirs(OUT,exist_ok=True)
+D='/tmp/claude-0/s/014759620131/scratchpad/spill/'; OUT=D+'fullp2'; os.makedirs(OUT,exist_ok=True)
 poses={int(k):v for k,v in json.load(open(D+'poses.json')).items()}
 N=len(os.listdir(D+'full'))
 # smooth poses: static lying 1..80 -> median; static upright >=118 -> pose 126
@@ -34,7 +34,7 @@ def P(n):
     M=cv2.getRotationMatrix2D((float(c_ref[0]),float(c_ref[1])),float(a),float(s))
     M=np.vstack([M,[0,0,1]]); M[0,2]+=px-c_ref[0]; M[1,2]+=py-c_ref[1]
     return M
-corners=np.array([[fx0-25,fy0-25,1],[fx1+25,fy0-25,1],[fx1+25,fy1+25,1],[fx0-25,fy1+25,1]]).T
+corners=np.array([[fx0-110,fy0-90,1],[fx1+110,fy0-90,1],[fx1+110,fy1+60,1],[fx0-110,fy1+60,1]]).T
 for n in range(1,N+1):
     img=cv2.imread(D+'full/%04d.png'%n)
     M=P(n); MA=(M@B)[:2]
@@ -57,6 +57,10 @@ for n in range(1,N+1):
     prot=((hand|cof)>0)
     L=cv2.cvtColor(img,cv2.COLOR_BGR2GRAY).astype(np.float32)
     med=cv2.medianBlur(img,41); ml=cv2.cvtColor(med,cv2.COLOR_BGR2GRAY).astype(np.float32)
+    brown=((H_>=3)&(H_<=28)&(S>35)&(S<190)&(V>35)&(V<175)).astype(np.uint8)
+    brown=cv2.morphologyEx(brown,cv2.MORPH_CLOSE,np.ones((25,25),np.uint8))
+    brown=cv2.erode(brown,np.ones((9,9),np.uint8))
+    reg=reg&brown
     old=((L>ml+9)&(reg>0)&~prot).astype(np.uint8)
     strokes=img[old>0]
     tc=np.percentile(strokes,92,axis=0).astype(np.float32) if len(strokes)>200 else np.array([226,230,234],np.float32)
